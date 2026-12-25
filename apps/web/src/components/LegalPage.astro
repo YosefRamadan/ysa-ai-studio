@@ -1,0 +1,120 @@
+---
+import { getContent, getLocaleMeta, otherLocale } from '@ysa/content';
+import type { LegalPageId, Locale } from '@ysa/content';
+import {
+  ButtonLink,
+  Container,
+  Divider,
+  Eyebrow,
+  Heading,
+  Icon,
+  LanguageSwitch,
+  Logo,
+  Text,
+} from '@ysa/ui';
+import Layout from '../layouts/Layout.astro';
+import { contactMailto, legalPath } from '../lib/site';
+
+interface Props {
+  readonly locale: Locale;
+  readonly page: LegalPageId;
+}
+
+const { locale, page } = Astro.props;
+const content = getContent(locale);
+const legal = content.legal[page];
+const meta = getLocaleMeta(locale);
+const other = otherLocale(locale);
+const target = getLocaleMeta(other);
+const mailto = contactMailto(locale);
+const currentPath = legalPath(locale, page);
+const alternatePath = legalPath(other, page);
+---
+
+<Layout
+  locale={locale}
+  title={legal.metaTitle}
+  description={legal.lead}
+  path={currentPath}
+  alternatePath={alternatePath}
+  experience={false}
+>
+  <header class="legal__bar">
+    <Container className="legal__bar-inner">
+      <Logo href={meta.route} label={content.nav.homeLabel} />
+      <LanguageSwitch
+        href={alternatePath}
+        lang={target.htmlLang}
+        label={content.nav.language.switchLabel}
+      >
+        {content.nav.language.switchTo}
+      </LanguageSwitch>
+    </Container>
+  </header>
+
+  <main id="main" tabindex="-1" class="legal">
+    <Container size="narrow" className="legal__inner">
+      <header class="legal__head">
+        <Eyebrow>{legal.eyebrow}</Eyebrow>
+        <Heading level={1} size="h1">{legal.title}</Heading>
+        <Text variant="lead" className="legal__lead">{legal.lead}</Text>
+        <p class="legal__updated">
+          <span>{legal.lastUpdatedLabel}</span>
+          <span class="legal__updated-value">{legal.lastUpdated}</span>
+        </p>
+      </header>
+
+      <div class="legal__sections">
+        {
+          legal.sections.map((section) => (
+            <section class="legal__section">
+              <Heading level={2} size="h3" className="legal__heading">
+                {section.heading}
+              </Heading>
+              {section.paragraphs.map((paragraph) => (
+                <Text variant="body" className="legal__paragraph">
+                  {paragraph}
+                </Text>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+
+      <aside class="legal__contact" aria-labelledby="legal-contact-title">
+        <Heading level={2} size="h3" id="legal-contact-title">{legal.contactTitle}</Heading>
+        <Text variant="body" className="legal__contact-text">{legal.contactText}</Text>
+        <div class="legal__actions">
+          <ButtonLink
+            href={mailto}
+            variant="primary"
+            size="md"
+            magnetic={false}
+            data-magnetic
+            data-cursor-role="cta"
+          >
+            <Icon name="mail" />
+            {legal.contactCta}
+          </ButtonLink>
+          <ButtonLink
+            href={meta.route}
+            variant="secondary"
+            size="md"
+            magnetic={false}
+            data-magnetic
+            data-cursor-role="link"
+          >
+            {legal.backHome}
+          </ButtonLink>
+        </div>
+      </aside>
+    </Container>
+  </main>
+
+  <footer class="legal__footer">
+    <Container size="narrow" className="legal__footer-inner">
+      <Divider />
+      <p class="legal__rights">{content.footer.rights}</p>
+    </Container>
+  </footer>
+</Layout>

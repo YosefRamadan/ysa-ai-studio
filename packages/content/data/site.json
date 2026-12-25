@@ -1,0 +1,323 @@
+{
+  "en": {
+    "meta": {
+      "title": "YSA STUDIO — Digital presence, engineered.",
+      "description": "YSA STUDIO designs and engineers fast, accessible, cinematic web experiences — bilingual, motion-led and built on a documented in-house platform.",
+      "ogLocale": "en_US"
+    },
+    "nav": {
+      "skipToContent": "Skip to content",
+      "homeLabel": "YSA STUDIO — home",
+      "sections": [
+        { "id": "studio", "label": "Studio" },
+        { "id": "work", "label": "Work" },
+        { "id": "contact", "label": "Contact" }
+      ],
+      "menu": {
+        "open": "Open menu",
+        "close": "Close menu",
+        "label": "Primary navigation",
+        "drawerTitle": "Navigation"
+      },
+      "progressLabel": "Reading progress",
+      "theme": {
+        "groupLabel": "Color theme",
+        "toLight": "Switch to light theme",
+        "toDark": "Switch to dark theme"
+      },
+      "language": {
+        "switchTo": "العربية",
+        "switchLabel": "Switch to the Arabic version",
+        "currentLabel": "English"
+      }
+    },
+    "boot": {
+      "label": "YSA STUDIO",
+      "caption": "Constructing the interface",
+      "errorTitle": "The runtime could not start.",
+      "continueLabel": "Continue to the site",
+      "diagnosticsLabel": "Kernel diagnostics"
+    },
+    "hero": {
+      "eyebrow": "Design · Motion · Engineering",
+      "titleLead": "Digital presence,",
+      "titleAccent": "engineered.",
+      "description": "YSA STUDIO is an independent digital studio crafting fast, accessible, cinematic web experiences — where design, motion and code operate as one system.",
+      "primaryCta": { "label": "View the work", "href": "#work" },
+      "secondaryCta": { "label": "Start a project", "href": "#contact" },
+      "scrollCue": "Scroll to explore",
+      "capabilitiesLabel": "What we do",
+      "capabilities": [
+        "Design systems",
+        "Motion & WebGL",
+        "Accessibility",
+        "Performance engineering"
+      ]
+    },
+    "studio": {
+      "eyebrow": "01 — The studio",
+      "title": "A studio built like a product.",
+      "lead": "We are a design-engineering practice that treats a website as a living system: tokens before pixels, engines before pages, accessibility before effects.",
+      "paragraphs": [
+        "YSA STUDIO exists to close the gap between how a brand looks and how it performs. Strategy, interface design, motion and front-end engineering sit in the same room, so nothing gets lost between the mockup and production.",
+        "Every decision is documented. The site you are reading runs on an open, documented platform — the same engine runtime, theme tokens and motion loop we build client work on are the portfolio itself."
+      ],
+      "principles": [
+        {
+          "title": "Systems over pages",
+          "description": "Reusable engines, tokens and components that stay coherent as a product grows."
+        },
+        {
+          "title": "Motion with purpose",
+          "description": "Movement explains hierarchy and gives feedback. If it distracts from the content, it is removed."
+        },
+        {
+          "title": "Accessible by default",
+          "description": "Keyboard paths, contrast, RTL and reduced motion are part of the brief — never a patch."
+        },
+        {
+          "title": "Performance is design",
+          "description": "A fast first paint and a steady 60 FPS frame budget are treated as visual qualities."
+        }
+      ],
+      "capabilitiesTitle": "Capabilities",
+      "capabilities": [
+        "Experience strategy & art direction",
+        "Design systems and tokens",
+        "Motion design & WebGL scenes",
+        "Accessible front-end engineering",
+        "Bilingual & RTL experiences",
+        "Performance & Core Web Vitals"
+      ],
+      "platformLabel": "Under the hood",
+      "platformNote": "Astro static shell · React islands · strict TypeScript runtime · WebGL2 scene · token-derived themes"
+    },
+    "work": {
+      "eyebrow": "02 — Selected work",
+      "title": "Proof, not promises.",
+      "lead": "Every project listed here is real and verifiable. The first case study is the platform you are exploring right now.",
+      "openSlot": {
+        "eyebrow": "Open slot",
+        "title": "Your project, documented with the same rigour.",
+        "description": "New case studies appear here as projects ship. Bring a product, a brand or a stubborn performance problem — we will scope it honestly and design the right system around it.",
+        "cta": { "label": "Start a conversation", "href": "#contact" }
+      },
+      "statusLabels": {
+        "live": "Live",
+        "in-progress": "In progress",
+        "concept": "Concept",
+        "archived": "Archived"
+      },
+      "labels": {
+        "flagship": "Flagship",
+        "year": "Year",
+        "status": "Status",
+        "highlights": "Highlights",
+        "stack": "Stack",
+        "visual": "Platform map",
+        "visualLabel": "Generative platform diagram with four layers: system, motion, bilingual and performance",
+        "forWhom": "For",
+        "desktopView": "Desktop",
+        "mobileView": "Mobile",
+        "lightMode": "Light mode",
+        "darkMode": "Dark mode",
+        "visitSite": "Visit website",
+        "newTab": "Opens in a new tab"
+      }
+    },
+    "contact": {
+      "eyebrow": "03 — Contact",
+      "title": "Let’s engineer your next presence.",
+      "lead": "Tell us what you are building, who it serves and when it needs to launch. A short, honest conversation is the best way to start.",
+      "emailCta": "Email the studio",
+      "copyEmail": "Copy email address",
+      "copied": "Copied",
+      "copyFailed": "Copy failed — select the address manually",
+      "directLabel": "Prefer your own mail app?",
+      "socialLabel": "Find us online",
+      "note": "No forms, no funnels — a direct line to the people who will do the work.",
+      "emailSubject": "Project inquiry — YSA STUDIO",
+      "emailBody": "Hello YSA STUDIO,\n\nHere is what we are building: "
+    },
+    "footer": {
+      "tagline": "Digital presence, engineered.",
+      "note": "Design, motion and code — operating as one system.",
+      "navLabel": "Footer navigation",
+      "rights": "© 2026 YSA STUDIO. All rights reserved.",
+      "backToTop": "Back to top",
+      "languageLabel": "Language",
+      "socialLabel": "Elsewhere",
+      "legalLabel": "Legal",
+      "privacy": "Privacy policy",
+      "terms": "Terms of use"
+    },
+    "notFound": {
+      "metaTitle": "Page not found — YSA STUDIO",
+      "eyebrow": "404 — Off the grid",
+      "title": "This page drifted out of frame.",
+      "description": "The address may have changed, or the page was never part of the composition. The studio, the work and the contact line are one step away.",
+      "homeCta": "Return home",
+      "contactCta": "Get in touch",
+      "switchLocaleLabel": "عرض النسخة العربية",
+      "switchLocaleHref": "/ar/"
+    }
+  },
+  "ar": {
+    "meta": {
+      "title": "YSA STUDIO — حضورٌ رقمي بهندسةٍ متقنة",
+      "description": "يصمّم استوديو YSA STUDIO ويبني تجارب رقمية سريعة وسهلة الوصول وذات طابع سينمائي — ثنائية اللغة، تقودها الحركة، وتقوم على منصّة موثّقة بُنيت داخل الاستوديو.",
+      "ogLocale": "ar"
+    },
+    "nav": {
+      "skipToContent": "تخطَّ إلى المحتوى",
+      "homeLabel": "YSA STUDIO — الصفحة الرئيسية",
+      "sections": [
+        { "id": "studio", "label": "الاستوديو" },
+        { "id": "work", "label": "الأعمال" },
+        { "id": "contact", "label": "تواصل" }
+      ],
+      "menu": {
+        "open": "افتح القائمة",
+        "close": "أغلق القائمة",
+        "label": "التنقّل الرئيسي",
+        "drawerTitle": "القائمة"
+      },
+      "progressLabel": "مؤشّر تقدّم القراءة",
+      "theme": {
+        "groupLabel": "سمة الألوان",
+        "toLight": "التبديل إلى السمة الفاتحة",
+        "toDark": "التبديل إلى السمة الداكنة"
+      },
+      "language": {
+        "switchTo": "English",
+        "switchLabel": "Switch to the English version",
+        "currentLabel": "العربية"
+      }
+    },
+    "boot": {
+      "label": "YSA STUDIO",
+      "caption": "نُهيّئ التجربة",
+      "errorTitle": "تعذّر تشغيل منظومة الواجهة.",
+      "continueLabel": "المتابعة إلى الموقع",
+      "diagnosticsLabel": "تشخيصات النواة"
+    },
+    "hero": {
+      "eyebrow": "تصميم · حركة · هندسة",
+      "titleLead": "حضورٌ رقمي،",
+      "titleAccent": "بهندسةٍ متقنة.",
+      "description": "YSA STUDIO استوديو رقمي مستقل يصمّم ويبني تجارب ويب سريعة، سهلة الوصول، وذات إحساس سينمائي — حيث يعمل التصميم والحركة والكود كنظامٍ واحد.",
+      "primaryCta": { "label": "استكشف الأعمال", "href": "#work" },
+      "secondaryCta": { "label": "ابدأ مشروعًا", "href": "#contact" },
+      "scrollCue": "مرّر للاستكشاف",
+      "capabilitiesLabel": "ما نُتقنه",
+      "capabilities": ["أنظمة التصميم", "الحركة وWebGL", "إمكانية الوصول", "هندسة الأداء"]
+    },
+    "studio": {
+      "eyebrow": "01 — الاستوديو",
+      "title": "استوديو يُبنى كمنتج.",
+      "lead": "نحن ممارسة تجمع التصميم والهندسة، تتعامل مع الموقع كمنظومة حيّة: الرموز التصميمية قبل البكسل، والمحرّكات قبل الصفحات، وإمكانية الوصول قبل المؤثرات.",
+      "paragraphs": [
+        "وُجد YSA STUDIO ليسدّ الفجوة بين شكل العلامة التجارية وأدائها. الاستراتيجية وتصميم الواجهة والحركة وهندسة الواجهة الأمامية تجتمع في مكان واحد، فلا يضيع شيء بين النموذج الأولي والإنتاج.",
+        "كل قرار موثَّق. الموقع الذي تقرأه الآن يعمل على منصّة موثّقة ومفتوحة البنية — المنظومة نفسها من المحرّكات ورموز السمات وحلقة الحركة التي نبني بها أعمال العملاء هي هذا المعرض."
+      ],
+      "principles": [
+        {
+          "title": "أنظمة قبل الصفحات",
+          "description": "محرّكات ورموز ومكوّنات قابلة لإعادة الاستخدام تبقى متماسكة مع نموّ المنتج."
+        },
+        {
+          "title": "حركة لها غاية",
+          "description": "الحركة تشرح التسلسل البصري وتمنح المستخدم استجابةً واضحة. وما يُشتّت عن المحتوى يُحذف."
+        },
+        {
+          "title": "إمكانية الوصول افتراضيًا",
+          "description": "التنقّل بلوحة المفاتيح والتباين اللوني واتجاه RTL وتقليل الحركة جزء من المتطلبات، لا ترقيعٌ لاحق."
+        },
+        {
+          "title": "الأداء جزء من التصميم",
+          "description": "أول رسم سريع وميزانية إطارات ثابتة عند 60 إطارًا في الثانية صفتان بصريتان نلتزم بهما."
+        }
+      ],
+      "capabilitiesTitle": "القدرات",
+      "capabilities": [
+        "استراتيجية التجربة والإدارة الفنية",
+        "أنظمة التصميم ورموزها",
+        "تصميم الحركة ومشاهد WebGL",
+        "هندسة واجهات أمامية سهلة الوصول",
+        "تجارب ثنائية اللغة تدعم RTL",
+        "تحسين الأداء ومؤشرات الويب الأساسية"
+      ],
+      "platformLabel": "تحت الغطاء",
+      "platformNote": "هيكل Astro ثابت · جزر React · نواة TypeScript صارمة · مشهد WebGL2 · سمات مشتقّة من الرموز التصميمية"
+    },
+    "work": {
+      "eyebrow": "02 — أعمال مختارة",
+      "title": "أدلّة، لا وعود.",
+      "lead": "كل مشروع يُعرض هنا حقيقي وقابل للتحقق. أول دراسة حالة هي المنصّة التي تستكشفها الآن.",
+      "openSlot": {
+        "eyebrow": "مقعد مفتوح",
+        "title": "مشروعك القادم، موثَّق بالصرامة نفسها.",
+        "description": "تُضاف دراسات الحالة هنا مع كل مشروع يُطلق. أحضر منتجًا أو علامة تجارية أو مشكلة أداء عنيدة — سنحدّد نطاقها بصدق ونصمّم النظام المناسب لها.",
+        "cta": { "label": "ابدأ الحديث", "href": "#contact" }
+      },
+      "statusLabels": {
+        "live": "مباشر",
+        "in-progress": "قيد التنفيذ",
+        "concept": "مفهوم",
+        "archived": "مؤرشف"
+      },
+      "labels": {
+        "flagship": "العمل الرئيسي",
+        "year": "السنة",
+        "status": "الحالة",
+        "highlights": "أبرز الملامح",
+        "stack": "التقنيات",
+        "visual": "خريطة المنصّة",
+        "visualLabel": "مخطط توليدي للمنصّة بأربع طبقات: النظام، الحركة، ثنائية اللغة، والأداء",
+        "forWhom": "لصالح",
+        "desktopView": "سطح المكتب",
+        "mobileView": "الهاتف",
+        "lightMode": "الوضع الفاتح",
+        "darkMode": "الوضع الغامق",
+        "visitSite": "زيارة الموقع",
+        "newTab": "يفتح في تبويب جديد"
+      }
+    },
+    "contact": {
+      "eyebrow": "03 — تواصل",
+      "title": "لنُهندس حضورك الرقمي القادم.",
+      "lead": "أخبرنا بما تبنيه، ولمن يخدم، ومتى تحتاج إطلاقه. حوار قصير وصريح هو أفضل بداية.",
+      "emailCta": "راسل الاستوديو بالبريد",
+      "copyEmail": "انسخ عنوان البريد",
+      "copied": "تم النسخ",
+      "copyFailed": "تعذّر النسخ — انسخ العنوان يدويًا",
+      "directLabel": "تفضّل تطبيق بريدك؟",
+      "socialLabel": "تابعنا على",
+      "note": "بلا نماذج ولا مسارات معقّدة — خط مباشر إلى الأشخاص الذين سينفّذون العمل.",
+      "emailSubject": "استفسار عن مشروع — YSA STUDIO",
+      "emailBody": "مرحبًا YSA STUDIO،\n\nإليك ما نبنيه: "
+    },
+    "footer": {
+      "tagline": "حضورٌ رقمي، بهندسةٍ متقنة.",
+      "note": "تصميم وحركة وكود — تعمل كنظامٍ واحد.",
+      "navLabel": "التنقّل في التذييل",
+      "rights": "© 2026 YSA STUDIO. جميع الحقوق محفوظة.",
+      "backToTop": "العودة إلى الأعلى",
+      "languageLabel": "اللغة",
+      "socialLabel": "تابعنا",
+      "legalLabel": "قانوني",
+      "privacy": "سياسة الخصوصية",
+      "terms": "شروط الاستخدام"
+    },
+    "notFound": {
+      "metaTitle": "الصفحة غير موجودة — YSA STUDIO",
+      "eyebrow": "404 — خارج الإطار",
+      "title": "هذه الصفحة خرجت من الإطار.",
+      "description": "ربما تغيّر العنوان، أو لم تكن الصفحة يومًا جزءًا من المشهد. الاستوديو والأعمال وخط التواصل تبعد خطوة واحدة.",
+      "homeCta": "العودة إلى الرئيسية",
+      "contactCta": "تواصل معنا",
+      "switchLocaleLabel": "View the English version",
+      "switchLocaleHref": "/"
+    }
+  }
+}

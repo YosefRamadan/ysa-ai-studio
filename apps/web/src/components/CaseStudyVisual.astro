@@ -1,0 +1,111 @@
+---
+import type { ProjectContent, ProjectLayerId } from '@ysa/content';
+import { siteUrl } from '../lib/site';
+
+interface Props {
+  readonly project: ProjectContent;
+  /** Visible caption of the frame ("Platform map"). */
+  readonly visualTitle: string;
+  /** Accessible name of the figure. */
+  readonly visualLabel: string;
+  /** Current locale route, shown in the drawn browser chrome. */
+  readonly route: string;
+}
+
+const { project, visualTitle, visualLabel, route } = Astro.props;
+const screenshot = project.screenshot;
+const layers = project.layers ?? [];
+const host = new URL(siteUrl).host;
+const address = `${host}${route}`;
+
+/**
+ * Layer glyphs are pure line geometry drawn from design-engine-style strokes
+ * (no bitmaps, no fake UI). They echo the platform: stacked strata (system),
+ * a travelling wave (motion), mirrored columns (bilingual) and a frame budget
+ * (performance).
+ */
+const GLYPHS: Record<ProjectLayerId, string> = {
+  system:
+    '<rect x="5" y="6" width="22" height="5" rx="1.5"/><rect x="5" y="13.5" width="15" height="5" rx="1.5"/><rect x="5" y="21" width="22" height="5" rx="1.5"/>',
+  motion: '<path d="M4 16c4-8 8-8 12 0s8 8 12 0"/><circle cx="16" cy="16" r="1.6"/>',
+  bilingual:
+    '<path d="M4 9h9M4 16h6M4 23h9"/><path d="M28 9h-9M28 16h-6M28 23h-9"/><path d="M16 7v18"/>',
+  performance: '<path d="M5 25V18M11 25V12M17 25V16M23 25V10M29 25V14"/>',
+};
+---
+
+{
+  screenshot ? (
+    <figure class="case-visual case-visual--media" data-reveal>
+      <div class="case-visual__frame case-visual__frame--media">
+        <img
+          class="case-visual__image"
+          src={screenshot.src}
+          alt={screenshot.alt}
+          loading="lazy"
+          decoding="async"
+          width={screenshot.width}
+          height={screenshot.height}
+        />
+      </div>
+    </figure>
+  ) : layers.length > 0 ? (
+    <figure class="case-visual" role="img" aria-label={visualLabel} data-reveal>
+      <div class="case-visual__frame">
+        <div class="case-visual__chrome" aria-hidden="true">
+          <span class="case-visual__dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span class="case-visual__address">
+            <span class="case-visual__lock" />
+            <span class="case-visual__url" dir="ltr">{address}</span>
+          </span>
+          <span class="case-visual__chrome-label">{visualTitle}</span>
+        </div>
+
+        <div class="case-visual__stage">
+          <div class="case-visual__grid" aria-hidden="true" />
+          <div class="case-visual__light" aria-hidden="true" />
+
+          <ol class="case-visual__layers">
+            {layers.map((layer, index) => (
+              <li
+                class={`case-layer case-layer--${layer.id}`}
+                data-reveal
+                data-reveal-delay={String(index + 1)}
+              >
+                <span class="case-layer__glyph" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    focusable="false"
+                    set:html={GLYPHS[layer.id]}
+                  />
+                </span>
+                <span class="case-layer__text">
+                  <span class="case-layer__key">
+                    <span class="case-layer__index" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {layer.label}
+                  </span>
+                  <span class="case-layer__caption">{layer.caption}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      <figcaption class="case-visual__caption">
+        <span class="case-visual__caption-mark" aria-hidden="true" />
+        <span>{visualTitle}</span>
+      </figcaption>
+    </figure>
+  ) : null
+}

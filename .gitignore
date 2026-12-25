@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+coverage/
+.DS_Store
+*.log
+.env
+.env.*
+apps/admin/.data/
+.vercel/
+.wrangler/
+test-results/
+playwright-report/
+.artifacts/
+.freebuff/
+dist-clean/

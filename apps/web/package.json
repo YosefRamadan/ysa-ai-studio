@@ -1,0 +1,39 @@
+{
+  "name": "@ysa/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/noto-naskh-arabic": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@ysa/content": "*",
+    "@ysa/cursor-engine": "*",
+    "@ysa/design-engine": "*",
+    "@ysa/event-engine": "*",
+    "@ysa/interaction-engine": "*",
+    "@ysa/kernel": "*",
+    "@ysa/motion-engine": "*",
+    "@ysa/platform": "*",
+    "@ysa/react-integration": "*",
+    "@ysa/scene-engine": "*",
+    "@ysa/state-engine": "*",
+    "@ysa/theme-engine": "*",
+    "@ysa/ui": "*",
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@ysa/scene-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scene lifecycle, deterministic frame pipeline and WebGL surface (RFC-003).",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  }
+}

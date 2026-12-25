@@ -1,0 +1,16 @@
+{
+  "siteUrl": "https://ysa.ai.studio",
+  "contactEmail": "studioysa9@gmail.com",
+  "socials": [
+    {
+      "platform": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/yosef-ramadan-241264453/"
+    },
+    {
+      "platform": "github",
+      "label": "GitHub",
+      "href": "https://github.com/YosefRamadan/"
+    }
+  ]
+}

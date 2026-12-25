@@ -1,0 +1,111 @@
+/* @ysa/react-integration bindings — Cursor layer + error boundary fallback. */
+
+.ysa-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ysa-z-cursor, 95);
+  display: none;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* The engine sets data-cursor="custom" only while the custom cursor is enabled
+   and the pointer is actually inside the viewport. */
+html[data-cursor='custom'] .ysa-cursor {
+  display: block;
+}
+
+html[data-cursor='custom'],
+html[data-cursor='custom'] * {
+  cursor: none !important;
+}
+
+.ysa-cursor__ring,
+.ysa-cursor__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.ysa-cursor__ring {
+  inline-size: 36px;
+  block-size: 36px;
+  border: 1.5px solid var(--ysa-color-accent-text, #a891ff);
+  background: color-mix(in srgb, var(--ysa-color-accent, #7c5cff) 8%, transparent);
+  transition:
+    border-color var(--ysa-duration-micro, 150ms) linear,
+    background-color var(--ysa-duration-micro, 150ms) linear,
+    box-shadow var(--ysa-duration-micro, 150ms) linear;
+}
+
+.ysa-cursor__dot {
+  inline-size: 6px;
+  block-size: 6px;
+  background: var(--ysa-color-accent-text, #a891ff);
+  transition: opacity var(--ysa-duration-micro, 150ms) linear;
+}
+
+/* Semantic cursor states — the engine mirrors the hovered target's role to
+   the root. Only colour/opacity change; geometry stays driven by the
+   per-frame transform written by CursorLayer, so there is no layout work. */
+html[data-cursor-role='cta'] .ysa-cursor__ring {
+  border-color: var(--ysa-color-accent-text, #a891ff);
+  background: color-mix(in srgb, var(--ysa-color-accent, #7c5cff) 16%, transparent);
+  box-shadow: 0 0 22px -6px color-mix(in srgb, var(--ysa-color-accent, #7c5cff) 75%, transparent);
+}
+
+html[data-cursor-role='link'] .ysa-cursor__ring {
+  border-color: color-mix(in srgb, var(--ysa-color-accent-text, #a891ff) 80%, transparent);
+  background: color-mix(in srgb, var(--ysa-color-accent, #7c5cff) 5%, transparent);
+}
+
+html[data-cursor-role='interactive'] .ysa-cursor__ring {
+  border-color: var(--ysa-color-text, #f5f5f7);
+  background: color-mix(in srgb, var(--ysa-color-text, #f5f5f7) 6%, transparent);
+}
+
+html[data-cursor-role='text'] .ysa-cursor__ring {
+  border-color: color-mix(in srgb, var(--ysa-color-text, #f5f5f7) 55%, transparent);
+  background: transparent;
+}
+
+html[data-cursor-role='text'] .ysa-cursor__dot {
+  opacity: 0;
+}
+
+.ysa-boundary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ysa-space-3, 13px);
+  padding: var(--ysa-space-4, 21px);
+  border: 1px solid var(--ysa-color-border-strong, rgba(245, 245, 247, 0.2));
+  border-radius: var(--ysa-radius-md, 13px);
+  background: var(--ysa-color-surface, #131318);
+  color: var(--ysa-color-text, #f5f5f7);
+  font-family: var(--ysa-font-sans, system-ui, sans-serif);
+}
+
+.ysa-boundary__title {
+  margin: 0;
+  font-size: var(--ysa-size-small, 0.9375rem);
+}
+
+.ysa-boundary__retry {
+  min-height: 40px;
+  padding-inline: var(--ysa-space-4, 21px);
+  border: 1px solid var(--ysa-color-border-strong, rgba(245, 245, 247, 0.2));
+  border-radius: var(--ysa-radius-pill, 999px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--ysa-size-small, 0.9375rem);
+  cursor: pointer;
+}
+
+.ysa-boundary__retry:hover {
+  border-color: var(--ysa-color-accent, #7c5cff);
+  color: var(--ysa-color-accent-text, #a891ff);
+}

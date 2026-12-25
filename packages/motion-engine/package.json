@@ -1,0 +1,13 @@
+{
+  "name": "@ysa/motion-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Single-loop frame scheduler, tweens, springs and reduced-motion authority (RFC-006).",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  }
+}

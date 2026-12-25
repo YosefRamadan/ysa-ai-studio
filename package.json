@@ -1,0 +1,48 @@
+{
+  "name": "ysa-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "YSA STUDIO — a framework-agnostic experience runtime and bilingual portfolio platform.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run tokens:css && npm run dev -w @ysa/web",
+    "build": "npm run tokens:css && npm run build -w @ysa/web",
+    "preview": "npm run preview -w @ysa/web",
+    "tokens:css": "tsx scripts/generate-tokens-css.ts",
+    "og:image": "tsx scripts/generate-og-image.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w @ysa/web",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run tokens:css --silent && npm run typecheck --silent && npm run lint --silent && npm run test --silent",
+    "verify": "npm run check && npm run build"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

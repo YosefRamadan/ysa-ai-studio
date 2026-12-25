@@ -1,0 +1,17 @@
+{
+  "name": "YSA STUDIO",
+  "short_name": "YSA",
+  "description": "YSA STUDIO engineers fast, accessible, cinematic web experiences where design, motion and code operate as one system.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C0C0E",
+  "theme_color": "#0C0C0E",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

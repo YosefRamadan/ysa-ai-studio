@@ -1,0 +1,985 @@
+# Pages CMS configuration for YSA STUDIO (https://pagescms.org).
+#
+# Every editable file lives in packages/content/data:
+#   - settings.json   site URL, contact email, social links (shared by EN and AR)
+#   - site.json       all page copy, stored as { en, ar }
+#   - legal.json      privacy and terms pages, stored as { en, ar }
+#   - projects.json   work entries, version 4 (localized fields per project)
+#
+# Saving in Pages CMS commits to the repository; CI validates the commit and
+# .github/workflows/deploy.yml rebuilds and deploys the site. See
+# docs/INSTALLATION.md for the full guide (English and Arabic).
+
+i18n:
+  default: en
+  locales:
+    - code: en
+      label: English
+    - code: ar
+      label: العربية
+
+# Keep top-level keys that are not described below (such as "version": 4 in
+# projects.json) when an existing file is saved.
+settings:
+  content:
+    merge: true
+
+media:
+  - name: work
+    label: Project screenshots
+    input: apps/web/public/work
+    output: /work
+    extensions: [webp, png, jpg, jpeg]
+    maxsize: 8MB
+    rename: safe
+
+actions:
+  - name: deploy
+    label: Deploy site
+    icon: Rocket01
+    workflow: deploy.yml
+    confirm:
+      title: Deploy site
+      message: Rebuild and publish the latest content to GitHub Pages.
+      button: Deploy now
+
+content:
+  # ---------------------------------------------------------------------------
+  # Site settings
+  # ---------------------------------------------------------------------------
+  - name: site-settings
+    label: Site settings
+    type: file
+    path: packages/content/data/settings.json
+    format: json
+    operations: false
+    fields:
+      - name: siteUrl
+        label: Public site URL
+        type: string
+        required: true
+        pattern:
+          regex: '^https?://\S+$'
+          message: 'Enter the full public URL starting with https:// (no spaces), for example https://ysa.ai.studio'
+        options:
+          maxlength: 2048
+        description: 'Canonical origin used for canonical links, hreflang, sitemap, Open Graph, structured data and the CNAME file (host only). A build-time PUBLIC_SITE_URL variable overrides it.'
+      - name: contactEmail
+        label: Contact email
+        type: string
+        required: true
+        pattern:
+          regex: '^[^\s@]+@[^\s@]+\.[^\s@]+$'
+          message: 'Enter a valid email address, for example studioysa9@gmail.com'
+        options:
+          maxlength: 254
+        description: 'Used by every email button and link, including the contact panel and the legal pages. A build-time PUBLIC_CONTACT_EMAIL variable overrides it.'
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        description: 'Shown in the Contact section and in the Footer, in this order. Leave the list empty to hide social links.'
+        fields:
+          - name: platform
+            label: Platform
+            type: select
+            required: true
+            options:
+              values:
+                - { value: linkedin, label: LinkedIn }
+                - { value: github, label: GitHub }
+                - { value: x, label: X }
+                - { value: instagram, label: Instagram }
+                - { value: youtube, label: YouTube }
+                - { value: website, label: Website }
+          - name: label
+            label: Visible label
+            type: string
+            required: true
+            options:
+              maxlength: 60
+          - name: href
+            label: Profile URL
+            type: string
+            required: true
+            pattern:
+              regex: '^https?://\S+$'
+              message: 'Enter the full profile URL starting with https:// (no spaces).'
+            options:
+              maxlength: 2048
+
+  # ---------------------------------------------------------------------------
+  # Site copy (one entry, two languages)
+  # ---------------------------------------------------------------------------
+  - name: site-copy
+    label: Site copy
+    type: file
+    path: packages/content/data/site.json
+    format: json
+    operations: false
+    localized: true
+    i18n:
+      scheme: fields
+    fields:
+      - name: meta
+        label: Meta and SEO
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: title
+            label: Browser and search title
+            type: string
+            required: true
+          - name: description
+            label: Meta description
+            type: text
+            required: true
+          - name: ogLocale
+            label: Open Graph locale code
+            type: string
+            required: true
+            description: 'Short code shared with social platforms. English uses en_US; Arabic uses ar.'
+      - name: nav
+        label: Navigation
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: skipToContent
+            label: Skip-to-content link
+            type: string
+            required: true
+          - name: homeLabel
+            label: Home link accessible label
+            type: string
+            required: true
+          - name: sections
+            label: Section links
+            type: object
+            required: true
+            list:
+              min: 1
+              max: 3
+            description: 'Section links in the header. Use each section id at most once; an empty list or a repeated id stops the build with a clear error.'
+            fields:
+              - name: id
+                label: Section
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: studio, label: 'Studio (#studio)' }
+                    - { value: work, label: 'Work (#work)' }
+                    - { value: contact, label: 'Contact (#contact)' }
+              - name: label
+                label: Link label
+                type: string
+                required: true
+          - name: menu
+            label: Mobile menu
+            type: object
+            required: true
+            collapsible: true
+            fields:
+              - name: open
+                label: Open button
+                type: string
+                required: true
+              - name: close
+                label: Close button
+                type: string
+                required: true
+              - name: label
+                label: Navigation accessible label
+                type: string
+                required: true
+              - name: drawerTitle
+                label: Drawer title
+                type: string
+                required: true
+          - name: progressLabel
+            label: Reading progress accessible label
+            type: string
+            required: true
+          - name: theme
+            label: Theme switcher
+            type: object
+            required: true
+            collapsible: true
+            fields:
+              - name: groupLabel
+                label: Group accessible label
+                type: string
+                required: true
+              - name: toLight
+                label: Switch to light theme label
+                type: string
+                required: true
+              - name: toDark
+                label: Switch to dark theme label
+                type: string
+                required: true
+          - name: language
+            label: Language switcher
+            type: object
+            required: true
+            collapsible: true
+            fields:
+              - name: switchTo
+                label: Switch link text
+                type: string
+                required: true
+                description: 'Written in the target language: the English page shows العربية and the Arabic page shows English.'
+              - name: switchLabel
+                label: Switch link accessible label
+                type: string
+                required: true
+              - name: currentLabel
+                label: Current language label
+                type: string
+                required: true
+      - name: boot
+        label: Opening animation (boot ident)
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: label
+            label: Short label
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+            required: true
+          - name: errorTitle
+            label: Runtime error title
+            type: string
+            required: true
+          - name: continueLabel
+            label: Continue button after an error
+            type: string
+            required: true
+          - name: diagnosticsLabel
+            label: Diagnostics label
+            type: string
+            required: true
+      - name: hero
+        label: Hero section
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+            required: true
+          - name: titleLead
+            label: Title, first line
+            type: string
+            required: true
+          - name: titleAccent
+            label: Title, accented second line
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: primaryCta
+            label: Primary button
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: href
+                label: Link or anchor
+                type: string
+                required: true
+                description: 'On-page anchors start with #, for example #work.'
+          - name: secondaryCta
+            label: Secondary button
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+              - name: href
+                label: Link or anchor
+                type: string
+                required: true
+                description: 'On-page anchors start with #, for example #contact.'
+          - name: scrollCue
+            label: Scroll cue
+            type: string
+            required: true
+          - name: capabilitiesLabel
+            label: Capabilities list label
+            type: string
+            required: true
+          - name: capabilities
+            label: Capability chips
+            type: string
+            list:
+              min: 1
+            required: true
+            description: 'Short capability labels shown under the hero. One item per row.'
+      - name: studio
+        label: Studio section
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: lead
+            label: Lead paragraph
+            type: text
+            required: true
+          - name: paragraphs
+            label: Body paragraphs
+            type: text
+            list:
+              min: 1
+            required: true
+          - name: principles
+            label: Principles
+            type: object
+            list:
+              min: 1
+            required: true
+            fields:
+              - name: title
+                label: Principle title
+                type: string
+                required: true
+              - name: description
+                label: Principle description
+                type: text
+                required: true
+          - name: capabilitiesTitle
+            label: Capabilities heading
+            type: string
+            required: true
+          - name: capabilities
+            label: Capabilities list
+            type: string
+            list:
+              min: 1
+            required: true
+          - name: platformLabel
+            label: Platform note label
+            type: string
+            required: true
+          - name: platformNote
+            label: Platform note
+            type: text
+            required: true
+      - name: work
+        label: Work section
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: lead
+            label: Lead paragraph
+            type: text
+            required: true
+          - name: openSlot
+            label: Open slot card
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Eyebrow
+                type: string
+                required: true
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+              - name: cta
+                label: Button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Label
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link or anchor
+                    type: string
+                    required: true
+          - name: statusLabels
+            label: Status badges
+            type: object
+            required: true
+            collapsible: true
+            description: 'Fallback badge text used when a project does not define its own status label.'
+            fields:
+              - name: live
+                label: Live
+                type: string
+                required: true
+              - name: in-progress
+                label: In progress
+                type: string
+                required: true
+              - name: concept
+                label: Concept
+                type: string
+                required: true
+              - name: archived
+                label: Archived
+                type: string
+                required: true
+          - name: labels
+            label: Case study labels
+            type: object
+            required: true
+            collapsible: true
+            fields:
+              - name: flagship
+                label: Flagship badge
+                type: string
+                required: true
+              - name: year
+                label: Year
+                type: string
+                required: true
+              - name: status
+                label: Status
+                type: string
+                required: true
+              - name: highlights
+                label: Highlights
+                type: string
+                required: true
+              - name: stack
+                label: Stack
+                type: string
+                required: true
+              - name: visual
+                label: Platform map heading
+                type: string
+                required: true
+              - name: visualLabel
+                label: Platform map accessible description
+                type: string
+                required: true
+              - name: forWhom
+                label: Client label (For)
+                type: string
+                required: true
+              - name: desktopView
+                label: Desktop view
+                type: string
+                required: true
+              - name: mobileView
+                label: Mobile view
+                type: string
+                required: true
+              - name: lightMode
+                label: Light mode
+                type: string
+                required: true
+              - name: darkMode
+                label: Dark mode
+                type: string
+                required: true
+              - name: visitSite
+                label: Visit website link
+                type: string
+                required: true
+              - name: newTab
+                label: Opens in a new tab (screen reader text)
+                type: string
+                required: true
+      - name: contact
+        label: Contact section
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: lead
+            label: Lead paragraph
+            type: text
+            required: true
+          - name: emailCta
+            label: Email button
+            type: string
+            required: true
+          - name: copyEmail
+            label: Copy email button
+            type: string
+            required: true
+          - name: copied
+            label: Copied confirmation
+            type: string
+            required: true
+          - name: copyFailed
+            label: Copy failed message
+            type: string
+            required: true
+          - name: directLabel
+            label: Direct email link label
+            type: string
+            required: true
+          - name: socialLabel
+            label: Social links heading
+            type: string
+            required: true
+          - name: note
+            label: Closing note
+            type: text
+            required: true
+          - name: emailSubject
+            label: Pre-filled email subject
+            type: string
+            required: true
+          - name: emailBody
+            label: Pre-filled email body
+            type: text
+            required: true
+            description: 'Starting text inserted into the visitor email app. Line breaks are kept.'
+      - name: footer
+        label: Footer
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: tagline
+            label: Tagline
+            type: string
+            required: true
+          - name: note
+            label: Short note
+            type: string
+            required: true
+          - name: navLabel
+            label: Footer navigation accessible label
+            type: string
+            required: true
+          - name: rights
+            label: Copyright line
+            type: string
+            required: true
+          - name: backToTop
+            label: Back to top link
+            type: string
+            required: true
+          - name: languageLabel
+            label: Language column heading
+            type: string
+            required: true
+          - name: socialLabel
+            label: Social column heading
+            type: string
+            required: true
+          - name: legalLabel
+            label: Legal column heading
+            type: string
+            required: true
+          - name: privacy
+            label: Privacy policy link
+            type: string
+            required: true
+          - name: terms
+            label: Terms of use link
+            type: string
+            required: true
+      - name: notFound
+        label: 404 page
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: metaTitle
+            label: Browser title
+            type: string
+            required: true
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: homeCta
+            label: Home button
+            type: string
+            required: true
+          - name: contactCta
+            label: Contact button
+            type: string
+            required: true
+          - name: switchLocaleLabel
+            label: Language switch label
+            type: string
+            required: true
+          - name: switchLocaleHref
+            label: Language switch link
+            type: string
+            required: true
+
+  # ---------------------------------------------------------------------------
+  # Legal pages (one entry, two languages)
+  # ---------------------------------------------------------------------------
+  - name: legal-pages
+    label: Legal pages
+    type: file
+    path: packages/content/data/legal.json
+    format: json
+    operations: false
+    localized: true
+    i18n:
+      scheme: fields
+    fields:
+      - name: privacy
+        label: Privacy policy
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: metaTitle
+            label: Browser title
+            type: string
+            required: true
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: lead
+            label: Lead paragraph
+            type: text
+            required: true
+          - name: lastUpdatedLabel
+            label: Last updated label
+            type: string
+            required: true
+          - name: lastUpdated
+            label: Last updated date
+            type: string
+            required: true
+            description: 'Written exactly as it should appear, for example 24 December 2026.'
+          - name: sections
+            label: Sections
+            type: object
+            list:
+              min: 1
+            required: true
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+              - name: paragraphs
+                label: Paragraphs
+                type: text
+                list:
+                  min: 1
+                required: true
+          - name: contactTitle
+            label: Contact block heading
+            type: string
+            required: true
+          - name: contactText
+            label: Contact block text
+            type: text
+            required: true
+          - name: contactCta
+            label: Contact button
+            type: string
+            required: true
+          - name: backHome
+            label: Back to home link
+            type: string
+            required: true
+      - name: terms
+        label: Terms of use
+        type: object
+        required: true
+        collapsible: true
+        fields:
+          - name: metaTitle
+            label: Browser title
+            type: string
+            required: true
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: lead
+            label: Lead paragraph
+            type: text
+            required: true
+          - name: lastUpdatedLabel
+            label: Last updated label
+            type: string
+            required: true
+          - name: lastUpdated
+            label: Last updated date
+            type: string
+            required: true
+            description: 'Written exactly as it should appear, for example 24 December 2026.'
+          - name: sections
+            label: Sections
+            type: object
+            list:
+              min: 1
+            required: true
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+                required: true
+              - name: paragraphs
+                label: Paragraphs
+                type: text
+                list:
+                  min: 1
+                required: true
+          - name: contactTitle
+            label: Contact block heading
+            type: string
+            required: true
+          - name: contactText
+            label: Contact block text
+            type: text
+            required: true
+          - name: contactCta
+            label: Contact button
+            type: string
+            required: true
+          - name: backHome
+            label: Back to home link
+            type: string
+            required: true
+
+  # ---------------------------------------------------------------------------
+  # Projects (version 4, top-level "version" key preserved by merge above)
+  # ---------------------------------------------------------------------------
+  - name: projects
+    label: Projects
+    type: file
+    path: packages/content/data/projects.json
+    format: json
+    operations: false
+    i18n:
+      scheme: fields
+    fields:
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        description: 'The flagship project (id ysa-studio-platform) is always shown first; other projects keep this order. Content stops the build with a clear error if the file is malformed.'
+        fields:
+          - name: id
+            label: ID
+            type: string
+            required: true
+            pattern:
+              regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+              message: 'Use lowercase letters and digits separated by single hyphens, for example atlas-platform. Do not change the flagship id ysa-studio-platform.'
+            options:
+              maxlength: 64
+            description: 'Stable lowercase identifier. Keep the flagship id as ysa-studio-platform so it stays pinned first. Duplicate ids keep the first entry.'
+          - name: status
+            label: Status
+            type: select
+            required: true
+            options:
+              values:
+                - { value: live, label: Live }
+                - { value: in-progress, label: In progress }
+                - { value: concept, label: Concept }
+                - { value: archived, label: Archived }
+          - name: year
+            label: Year
+            type: string
+            required: true
+            pattern:
+              regex: '^\d{4}$'
+              message: 'Enter a four-digit year, for example 2026.'
+          - name: title
+            label: Title
+            type: string
+            required: true
+            localized: true
+            options:
+              maxlength: 80
+            description: 'Required in both English and Arabic. A project without both titles is ignored.'
+          - name: subtitle
+            label: Subtitle
+            type: string
+            localized: true
+            options:
+              maxlength: 140
+            description: 'Optional. Fill in both English and Arabic; if either language is missing, the subtitle is ignored.'
+          - name: client
+            label: Client or owner (For)
+            type: string
+            localized: true
+            options:
+              maxlength: 80
+            description: 'Optional. Fill in both English and Arabic; if either language is missing, the client line is ignored.'
+          - name: statusLabel
+            label: Status badge override
+            type: string
+            localized: true
+            options:
+              maxlength: 80
+            description: 'Optional badge text for this project. Leave empty to use the shared status badges in Site copy. Fill in both languages.'
+          - name: summary
+            label: Summary
+            type: text
+            required: true
+            localized: true
+            options:
+              maxlength: 2000
+            description: 'Required in both English and Arabic. A project without both summaries is ignored.'
+          - name: website
+            label: Website URL
+            type: string
+            pattern:
+              regex: '^https?://\S+$'
+              message: 'Enter the full project URL starting with https:// (no spaces), or leave it empty.'
+            options:
+              maxlength: 2048
+            description: 'Optional live website shown as a Visit website link. Leave empty when there is no public URL.'
+          - name: highlights
+            label: Highlights
+            type: string
+            list:
+              max: 8
+            localized: true
+            options:
+              maxlength: 220
+            description: 'Optional, up to 8 short lines. Fill in both English and Arabic; if either language is missing or has more than 8 items, the list is ignored.'
+          - name: stack
+            label: Stack
+            type: string
+            list:
+              max: 12
+            localized: true
+            options:
+              maxlength: 220
+            description: 'Optional, up to 12 items. Fill in both English and Arabic; if either language is missing or has more than 12 items, the list is ignored.'
+          - name: layers
+            label: Platform map layers
+            type: object
+            list:
+              max: 4
+            description: 'Optional generative case-study diagram: up to 4 layers, each layer id used once. Fill in both languages for each label and caption. Screenshots replace this diagram when all four are uploaded.'
+            fields:
+              - name: id
+                label: Layer
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: system, label: System }
+                    - { value: motion, label: Motion }
+                    - { value: bilingual, label: Bilingual }
+                    - { value: performance, label: Performance }
+              - name: label
+                label: Layer label
+                type: string
+                required: true
+                localized: true
+                options:
+                  maxlength: 60
+                description: 'Fill in both English and Arabic.'
+              - name: caption
+                label: Layer caption
+                type: string
+                required: true
+                localized: true
+                options:
+                  maxlength: 240
+                description: 'Fill in both English and Arabic.'
+          - name: screens
+            label: Screenshots
+            type: object
+            description: 'Optional real screenshots from the Project screenshots media library. All four images (desktop light and dark, mobile light and dark) are required before the gallery replaces the generative visual; a partial set is ignored. Uploaded files are renamed to lowercase URL-safe names.'
+            fields:
+              - name: desktop
+                label: Desktop
+                type: object
+                required: true
+                fields:
+                  - name: light
+                    label: Light theme image
+                    type: image
+                    required: true
+                    options:
+                      media: work
+                  - name: dark
+                    label: Dark theme image
+                    type: image
+                    required: true
+                    options:
+                      media: work
+              - name: mobile
+                label: Mobile
+                type: object
+                required: true
+                fields:
+                  - name: light
+                    label: Light theme image
+                    type: image
+                    required: true
+                    options:
+                      media: work
+                  - name: dark
+                    label: Dark theme image
+                    type: image
+                    required: true
+                    options:
+                      media: work

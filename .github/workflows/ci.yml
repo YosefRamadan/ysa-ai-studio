@@ -1,0 +1,55 @@
+name: CI
+
+# Added with ADR-0006 and refreshed for the GitHub Pages launch (ADR-0009).
+# Runs the same checks as local `npm run verify` plus the browser smoke suite.
+# Deployment is handled separately by deploy.yml on pushes to main.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify (typecheck, lint, unit tests, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check formatting
+        run: npm run format:check
+      - name: Typecheck, lint, unit tests and production build
+        run: npm run verify
+
+  e2e:
+    name: Browser smoke suite (Playwright + installed Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: verify
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build and run the browser smoke suite
+        run: npm run test:e2e

@@ -1,0 +1,13 @@
+{
+  "name": "@ysa/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Engine-independent bilingual content and settings (Layer 5).",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  }
+}

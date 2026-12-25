@@ -1,0 +1,213 @@
+---
+// Font faces must be imported before the token sheet that references them.
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/ibm-plex-sans-arabic/400.css';
+import '@fontsource/ibm-plex-sans-arabic/500.css';
+import '@fontsource/ibm-plex-sans-arabic/600.css';
+import '@fontsource/ibm-plex-sans-arabic/700.css';
+import '@fontsource-variable/noto-naskh-arabic';
+
+import '../styles/tokens.generated.css';
+import '@ysa/ui/styles.css';
+import '@ysa/react-integration/styles.css';
+import '../styles/global.css';
+
+import { DEFAULT_LOCALE, SITE_CONFIG, getContent, getLocaleMeta, otherLocale } from '@ysa/content';
+import type { Locale } from '@ysa/content';
+import { BRAND_GEOMETRY } from '@ysa/design-engine';
+import { THEME_BOOT_SCRIPT } from '@ysa/theme-engine';
+import ExperienceLayer from '../experience/ExperienceLayer';
+import { absoluteUrl, contactEmail, siteUrl } from '../lib/site';
+
+interface Props {
+  readonly locale?: Locale;
+  readonly title?: string;
+  readonly description?: string;
+  /** Canonical path of this page. Defaults to the locale landing route. */
+  readonly path?: string;
+  /** Path of the same page in the other language. Defaults to the other locale's landing route. */
+  readonly alternatePath?: string;
+  readonly noindex?: boolean;
+  /** Show the boot overlay and global experience bindings (home pages only). */
+  readonly experience?: boolean;
+}
+
+const {
+  locale = DEFAULT_LOCALE,
+  title,
+  description,
+  path,
+  alternatePath,
+  noindex = false,
+  experience = true,
+} = Astro.props;
+
+const content = getContent(locale);
+const meta = getLocaleMeta(locale);
+const other = getLocaleMeta(otherLocale(locale));
+const otherContent = getContent(otherLocale(locale));
+const pageTitle = title ?? content.meta.title;
+const pageDescription = description ?? content.meta.description;
+const canonicalPath = path ?? meta.route;
+const alternatePathResolved = alternatePath ?? other.route;
+const alternateUrl = absoluteUrl(alternatePathResolved);
+const canonical = absoluteUrl(canonicalPath);
+// x-default always points at the English version of this page.
+const xDefault = absoluteUrl(locale === DEFAULT_LOCALE ? canonicalPath : alternatePathResolved);
+const ogImage = absoluteUrl('/og/og-default.png');
+
+// The boot ident displays the studio name from content as two typographic
+// parts ("YSA" + "STUDIO"); the brand name is identical in both locales.
+const bootNameParts = content.boot.label.trim().split(/\s+/);
+const bootWordLead = bootNameParts[0] ?? content.boot.label;
+const bootWordTail = bootNameParts.slice(1).join(' ');
+
+// First visit of the session: show the boot overlay before paint. No-JS
+// visitors never get `data-boot`, so the overlay stays hidden (pure CSS).
+// Reduced-motion visitors skip the ident entirely — the page is revealed
+// immediately with no overlay and no intro sequence.
+const bootFlagScript = `(function(){try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(sessionStorage.getItem('ysa:booted'))return;var d=document.documentElement;d.setAttribute('data-boot','pending');window.__ysaBootTimer=window.setTimeout(function(){var s=d.getAttribute('data-boot');if(s==='pending'||s==='leaving'){d.setAttribute('data-boot','timeout');}},5000);}catch(e){}})();`;
+
+const sameAs = SITE_CONFIG.socials.map((social) => social.href);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteUrl}/#studio`,
+      name: SITE_CONFIG.name,
+      url: absoluteUrl('/'),
+      email: contactEmail,
+      description: content.meta.description,
+      logo: absoluteUrl('/icons/icon.svg'),
+      image: ogImage,
+      knowsLanguage: ['en', 'ar'],
+      ...(sameAs.length > 0 ? { sameAs } : {}),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: SITE_CONFIG.name,
+      url: absoluteUrl('/'),
+      inLanguage: [meta.htmlLang, other.htmlLang],
+      publisher: { '@id': `${siteUrl}/#studio` },
+    },
+  ],
+};
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir} data-locale={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, follow" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonical} />
+          <link rel="alternate" hreflang={meta.htmlLang} href={canonical} />
+          <link rel="alternate" hreflang={other.htmlLang} href={alternateUrl} />
+          <link rel="alternate" hreflang="x-default" href={xDefault} />
+        </>
+      )
+    }
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#E8E8ED" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:locale" content={content.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={otherContent.meta.ogLocale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={content.hero.description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <script is:inline set:html={THEME_BOOT_SCRIPT} />
+    {experience && <script is:inline set:html={bootFlagScript} />}
+    {!noindex && <script is:inline type="application/ld+json" set:html={jsonLdText} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{content.nav.skipToContent}</a>
+    <slot />
+
+    {
+      experience && (
+        <div id="boot" class="boot" data-continue-label={content.boot.continueLabel}>
+          <div class="boot__inner">
+            <div class="boot__ident">
+              <div class="boot__mark" aria-hidden="true">
+                <span class="boot__axis boot__axis--h" />
+                <span class="boot__axis boot__axis--v" />
+                <span class="boot__halo" />
+                <svg
+                  class="boot__symbol"
+                  viewBox={BRAND_GEOMETRY.viewBox}
+                  focusable="false"
+                >
+                  {
+                    BRAND_GEOMETRY.polygons.map((polygon) => (
+                      <polygon
+                        points={polygon.points}
+                        class={`boot__piece boot__piece--${polygon.id}${
+                          polygon.id === 'diagonal-middle' ? ' boot__piece--accent' : ''
+                        }`}
+                      />
+                    ))
+                  }
+                </svg>
+              </div>
+              <p class="boot__wordmark" dir="ltr" lang="en">
+                <span class="boot__word-main">{bootWordLead}</span>
+                {bootWordTail && <span class="boot__word-sub">{bootWordTail}</span>}
+              </p>
+              <p class="boot__caption">{content.boot.caption}</p>
+            </div>
+            <div class="boot__progress">
+              <div class="boot__bar" id="boot-bar" aria-hidden="true">
+                <span class="boot__bar-fill" />
+              </div>
+              <p
+                class="boot__status"
+                id="boot-status"
+                role="status"
+                aria-live="polite"
+                dir="auto"
+              >
+                kernel · booting
+              </p>
+            </div>
+            <div class="boot__error" id="boot-error">
+              <p class="boot__error-title" data-boot-title role="alert" hidden>
+                {content.boot.errorTitle}
+              </p>
+              <p class="boot__diag-label">{content.boot.diagnosticsLabel}</p>
+              <div class="boot__actions" id="boot-actions" />
+            </div>
+          </div>
+          <p class="boot__foot" aria-hidden="true">
+            {content.hero.eyebrow}
+          </p>
+        </div>
+      )
+    }
+    {experience && <ExperienceLayer client:load />}
+  </body>
+</html>

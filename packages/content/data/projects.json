@@ -1,0 +1,88 @@
+{
+  "version": 4,
+  "projects": [
+    {
+      "id": "ysa-studio-platform",
+      "status": "live",
+      "year": "2026",
+      "title": {
+        "en": "YSA STUDIO Platform",
+        "ar": "منصّة YSA STUDIO"
+      },
+      "subtitle": {
+        "en": "This site — a bilingual, token-driven experience runtime.",
+        "ar": "هذا الموقع — منظومة تجربة ثنائية اللغة مبنية على الرموز التصميمية."
+      },
+      "summary": {
+        "en": "A cinematic portfolio built as a documented platform: a kernel-orchestrated engine runtime of six engines, a single requestAnimationFrame loop, a procedural WebGL2 hero and spring cursor physics — in English and Arabic, with true RTL.",
+        "ar": "معرض سينمائي بُني كمنصّة موثّقة: نواة تنسّق منظومة من ستة محرّكات، وحلقة رسم واحدة، ومشهد WebGL2 افتتاحي إجرائي، وفيزياء نوابض للمؤشر — بالعربية والإنجليزية، مع دعم حقيقي لاتجاه RTL."
+      },
+      "statusLabel": {
+        "en": "Live · this site",
+        "ar": "مباشر · هذا الموقع"
+      },
+      "highlights": {
+        "en": [
+          "English and Arabic experiences with real RTL layout, typography and motion behaviour.",
+          "Two token-derived themes — Obsidian Cinema and Slate Light — verified for WCAG AA contrast.",
+          "One shared motion loop drives cursor physics and the WebGL scene, with reduced-motion support and off-screen suspension."
+        ],
+        "ar": [
+          "تجربتان بالعربية والإنجليزية، بتخطيط وطباعة وسلوك حركة يراعي اتجاه RTL فعليًا.",
+          "سمتان مشتقّتان من الرموز التصميمية (Obsidian Cinema وSlate Light) تم التحقق من تباينهما وفق WCAG AA.",
+          "حلقة حركة مشتركة تقود فيزياء المؤشر ومشهد WebGL، مع احترام تقليل الحركة وإيقاف الرسم خارج الشاشة."
+        ]
+      },
+      "stack": {
+        "en": ["Astro", "React 19", "TypeScript (strict)", "WebGL2", "CSS tokens", "Vitest"],
+        "ar": ["Astro", "React 19", "TypeScript صارم", "WebGL2", "رموز CSS", "Vitest"]
+      },
+      "layers": [
+        {
+          "id": "system",
+          "label": {
+            "en": "System",
+            "ar": "النظام"
+          },
+          "caption": {
+            "en": "Astro static shell, React islands and an explicit runtime kernel.",
+            "ar": "هيكل Astro ثابت، وجزر React، ونواة تشغيل صريحة الصلاحيات."
+          }
+        },
+        {
+          "id": "motion",
+          "label": {
+            "en": "Motion",
+            "ar": "الحركة"
+          },
+          "caption": {
+            "en": "One requestAnimationFrame loop drives cursor physics and the WebGL2 scene.",
+            "ar": "حلقة requestAnimationFrame واحدة تقود فيزياء المؤشر ومشهد WebGL2."
+          }
+        },
+        {
+          "id": "bilingual",
+          "label": {
+            "en": "Bilingual",
+            "ar": "ثنائية اللغة"
+          },
+          "caption": {
+            "en": "English and Arabic from one content source, with true RTL layout and mirrored motion.",
+            "ar": "الإنجليزية والعربية من مصدر محتوى واحد، بتخطيط RTL حقيقي وحركة معكوسة."
+          }
+        },
+        {
+          "id": "performance",
+          "label": {
+            "en": "Performance",
+            "ar": "الأداء"
+          },
+          "caption": {
+            "en": "Static-first HTML, a lazy runtime and scenes that suspend off screen.",
+            "ar": "HTML ثابت أولًا، ونواة تُحمَّل عند الحاجة، ومشاهد تتوقف عن الرسم خارج الشاشة."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+---
+import { getContent, getLocaleMeta, DEFAULT_LOCALE } from '@ysa/content';
+import { ButtonLink, Container, Heading, Icon, LanguageSwitch, Logo, Text } from '@ysa/ui';
+import Layout from '../layouts/Layout.astro';
+
+const content = getContent(DEFAULT_LOCALE);
+const notFound = content.notFound;
+const meta = getLocaleMeta(DEFAULT_LOCALE);
+---
+
+<Layout
+  locale={DEFAULT_LOCALE}
+  title={notFound.metaTitle}
+  description={notFound.description}
+  noindex
+  experience={false}
+>
+  <main id="main" tabindex="-1" class="not-found">
+    <Container className="not-found__inner">
+      <div class="not-found__brand">
+        <Logo href={meta.route} label={content.nav.homeLabel} />
+      </div>
+      <p class="not-found__code">{notFound.eyebrow}</p>
+      <Heading level={1} size="h1">{notFound.title}</Heading>
+      <Text variant="lead">{notFound.description}</Text>
+      <div class="not-found__actions">
+        <ButtonLink href="/" variant="primary" size="lg" magnetic={false} data-magnetic>
+          <Icon name="arrow-right" />
+          {notFound.homeCta}
+        </ButtonLink>
+        <ButtonLink href="/#contact" variant="secondary" size="lg" magnetic={false} data-magnetic>
+          <Icon name="mail" />
+          {notFound.contactCta}
+        </ButtonLink>
+        <LanguageSwitch
+          href={notFound.switchLocaleHref}
+          lang="ar"
+          label={notFound.switchLocaleLabel}
+          className="not-found__lang"
+        >
+          {notFound.switchLocaleLabel}
+        </LanguageSwitch>
+      </div>
+    </Container>
+  </main>
+</Layout>

@@ -1,0 +1,543 @@
+---
+import {
+  SITE_CONFIG,
+  getContent,
+  getLocaleMeta,
+  getProjects,
+  otherLocale,
+} from '@ysa/content';
+import type { Locale } from '@ysa/content';
+import {
+  Badge,
+  ButtonLink,
+  Container,
+  Divider,
+  Eyebrow,
+  Heading,
+  Icon,
+  LanguageSwitch,
+  Logo,
+  Section,
+  Text,
+} from '@ysa/ui';
+import Layout from '../layouts/Layout.astro';
+import CaseStudyVisual from './CaseStudyVisual.astro';
+import ProjectShowcase from './ProjectShowcase.astro';
+import NavIsland from '../islands/NavIsland';
+import HeroSceneCanvas from '../experience/HeroSceneCanvas';
+import ContactActions from '../islands/ContactActions';
+import { withProjectImageDimensions } from '../lib/project-images';
+import { contactEmail, contactMailto, legalPath } from '../lib/site';
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getContent(locale);
+const { nav, hero, studio, work, contact, footer } = content;
+const meta = getLocaleMeta(locale);
+const target = getLocaleMeta(otherLocale(locale));
+const mailto = contactMailto(locale);
+const socials = SITE_CONFIG.socials;
+const projects = withProjectImageDimensions(getProjects(locale));
+const contactActionLabels = {
+  copyEmail: contact.copyEmail,
+  copied: contact.copied,
+  copyFailed: contact.copyFailed,
+};
+const hasDetail = (project: (typeof projects)[number]): boolean =>
+  Boolean(project.highlights?.length || project.stack?.length);
+const hasVisual = (project: (typeof projects)[number]): boolean =>
+  Boolean(project.layers?.length || project.screenshot || project.screens);
+---
+
+<Layout locale={locale}>
+  <NavIsland
+    nav={nav}
+    homeHref={meta.route}
+    otherHref={target.route}
+    otherLang={target.htmlLang}
+    heroEyebrow={hero.eyebrow}
+    client:load
+  />
+
+  <main id="main" tabindex="-1">
+    <!-- ===================== Hero ===================== -->
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero__backdrop" aria-hidden="true">
+        <div class="hero__fallback"></div>
+        <HeroSceneCanvas client:load />
+        <div class="hero__veil"></div>
+      </div>
+
+      <Container className="hero__inner">
+        <div class="hero__copy">
+          <Eyebrow data-reveal="intro">{hero.eyebrow}</Eyebrow>
+          <Heading level={1} size="display" id="hero-title" className="hero__title">
+            <span class="hero__title-line" data-reveal="intro">
+              <span class="hero__title-inner">{hero.titleLead}</span>
+            </span>
+            <span class="hero__title-line hero__title-line--accent" data-reveal="intro">
+              <span class="hero__title-inner">{hero.titleAccent}</span>
+            </span>
+          </Heading>
+          <Text
+            variant="lead"
+            className="hero__lead"
+            data-reveal="intro"
+            data-cursor-role="text"
+          >
+            {hero.description}
+          </Text>
+          <div class="hero__actions" data-reveal="intro">
+            <ButtonLink
+              href={hero.primaryCta.href}
+              variant="primary"
+              size="lg"
+              magnetic={false}
+              data-magnetic
+              data-cursor-role="cta"
+              data-magnetic-radius="26"
+              data-magnetic-strength="0.16"
+              data-magnetic-hover-scale="1.7"
+            >
+              {hero.primaryCta.label}
+              <Icon name="arrow-down" />
+            </ButtonLink>
+            <ButtonLink
+              href={hero.secondaryCta.href}
+              variant="secondary"
+              size="lg"
+              magnetic={false}
+              data-magnetic
+              data-cursor-role="cta"
+              data-magnetic-radius="26"
+              data-magnetic-strength="0.14"
+              data-magnetic-hover-scale="1.6"
+            >
+              {hero.secondaryCta.label}
+              <Icon name="arrow-up-right" />
+            </ButtonLink>
+          </div>
+        </div>
+
+        <aside class="hero__meta" aria-label={hero.capabilitiesLabel}>
+          <Text as="p" variant="meta" className="hero__meta-label">
+            {hero.capabilitiesLabel}
+          </Text>
+          <ul class="hero__capabilities">
+            {hero.capabilities.map((capability) => (
+              <li>{capability}</li>
+            ))}
+          </ul>
+        </aside>
+
+        <a class="hero__scroll" href="#studio" data-cursor-role="link">
+          <Text as="span" variant="meta">{hero.scrollCue}</Text>
+          <span class="hero__scroll-line" aria-hidden="true"></span>
+        </a>
+      </Container>
+    </section>
+
+    <!-- ===================== Studio ===================== -->
+    <Section id="studio" labelledBy="studio-title" className="studio">
+      <Container>
+        <div class="studio__grid">
+          <div class="studio__intro">
+            <header class="section-head">
+              <Eyebrow data-reveal>{studio.eyebrow}</Eyebrow>
+              <Heading level={2} id="studio-title" data-reveal data-reveal-delay="1">
+                {studio.title}
+              </Heading>
+              <Text variant="lead" className="section-head__lead" data-reveal data-reveal-delay="2">
+                {studio.lead}
+              </Text>
+            </header>
+            {studio.paragraphs.map((paragraph, index) => (
+              <Text variant="body" data-reveal data-reveal-delay={String(index + 1)}>
+                {paragraph}
+              </Text>
+            ))}
+          </div>
+
+          <ol class="principles">
+            {studio.principles.map((principle, index) => (
+              <li class="principle" data-reveal data-reveal-delay={String(index % 2)}>
+                <span class="principle__index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <Heading level={3} className="principle__title">
+                  {principle.title}
+                </Heading>
+                <Text variant="small">{principle.description}</Text>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="studio__lower">
+          <div class="studio__aside" data-reveal>
+            <Text as="p" variant="meta" className="studio__aside-label">
+              {studio.platformLabel}
+            </Text>
+            <Text as="p" variant="small" className="studio__platform-note">
+              {studio.platformNote}
+            </Text>
+          </div>
+
+          <div class="studio__capabilities" data-reveal data-reveal-delay="1">
+            <Text
+              as="p"
+              variant="meta"
+              className="studio__capabilities-label"
+              id="studio-capabilities-title"
+            >
+              {studio.capabilitiesTitle}
+            </Text>
+            <ul class="capability-list" aria-labelledby="studio-capabilities-title">
+              {studio.capabilities.map((capability) => (
+                <li>{capability}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Container>
+    </Section>
+
+    <!-- ===================== Work ===================== -->
+    <Section id="work" labelledBy="work-title" tone="raised" className="work">
+      <Container>
+        <header class="section-head">
+          <Eyebrow data-reveal>{work.eyebrow}</Eyebrow>
+          <Heading level={2} id="work-title" data-reveal data-reveal-delay="1">
+            {work.title}
+          </Heading>
+          <Text variant="lead" className="section-head__lead" data-reveal data-reveal-delay="2">
+            {work.lead}
+          </Text>
+        </header>
+
+        {
+          projects.length > 0 && (
+            <div class="work__list">
+              {projects.map((project, index) => (
+                <article
+                  class="project"
+                  aria-labelledby={`project-${project.id}-title`}
+                  data-reveal
+                >
+                  <div class="project__head">
+                    <div class="project__kicker">
+                      <Badge tone={project.status === 'live' ? 'live' : 'accent'} dot={project.status === 'live'}>
+                        {project.statusLabel}
+                      </Badge>
+                      {index === 0 && <Badge tone="accent">{work.labels.flagship}</Badge>}
+                    </div>
+                    <p class="project__year">
+                      <span>{work.labels.year}</span>
+                      <span>{project.year}</span>
+                    </p>
+                  </div>
+
+                  {project.screens ? (
+                    <ProjectShowcase project={project} labels={work.labels} />
+                  ) : (
+                    hasVisual(project) && (
+                      <CaseStudyVisual
+                        project={project}
+                        visualTitle={work.labels.visual}
+                        visualLabel={work.labels.visualLabel}
+                        route={meta.route}
+                      />
+                    )
+                  )}
+
+                  <div class="project__body">
+                    <div class="project__lead">
+                      <Heading level={3} size="h2" id={`project-${project.id}-title`}>
+                        {project.title}
+                      </Heading>
+                      {project.subtitle && <Text variant="lead">{project.subtitle}</Text>}
+                      <Text variant="body">{project.summary}</Text>
+                      {project.client && (
+                        <p class="project__client">
+                          <span class="project__client-label">{work.labels.forWhom}</span>
+                          <span class="project__client-name">{project.client}</span>
+                        </p>
+                      )}
+                      {project.link && (
+                        <ButtonLink
+                          href={project.link.href}
+                          variant="secondary"
+                          size="md"
+                          magnetic={false}
+                          data-magnetic
+                          data-cursor-role="cta"
+                          data-magnetic-radius="24"
+                          data-magnetic-strength="0.14"
+                          data-magnetic-hover-scale="1.6"
+                          className="project__site-link"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <Icon name="globe" />
+                          {project.link.label}
+                          <span class="ysa-visually-hidden"> ({work.labels.newTab})</span>
+                        </ButtonLink>
+                      )}
+                    </div>
+
+                    {hasDetail(project) && (
+                      <div class="project__detail">
+                        {project.highlights && project.highlights.length > 0 && (
+                          <div>
+                            <Text as="p" variant="meta" className="project__detail-label">
+                              {work.labels.highlights}
+                            </Text>
+                            <ul class="project__highlights">
+                              {project.highlights.map((highlight) => (
+                                <li>{highlight}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                        {project.stack && project.stack.length > 0 && (
+                          <div>
+                            <Text as="p" variant="meta" className="project__detail-label">
+                              {work.labels.stack}
+                            </Text>
+                            <ul class="project__stack">
+                              {project.stack.map((item) => (
+                                <li>
+                                  <Badge>{item}</Badge>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          )
+        }
+
+        <aside class="open-slot" aria-labelledby="open-slot-title" data-reveal>
+          <div class="open-slot__copy">
+            <Eyebrow>{work.openSlot.eyebrow}</Eyebrow>
+            <Heading level={3} id="open-slot-title">
+              {work.openSlot.title}
+            </Heading>
+            <Text variant="body">{work.openSlot.description}</Text>
+          </div>
+          <ButtonLink
+            href={work.openSlot.cta.href}
+            variant="secondary"
+            size="md"
+            magnetic={false}
+            data-magnetic
+            data-cursor-role="cta"
+            data-magnetic-radius="24"
+            data-magnetic-strength="0.14"
+            data-magnetic-hover-scale="1.6"
+          >
+            {work.openSlot.cta.label}
+            <Icon name="arrow-up-right" />
+          </ButtonLink>
+        </aside>
+      </Container>
+    </Section>
+
+    <!-- ===================== Contact ===================== -->
+    <Section id="contact" labelledBy="contact-title" tone="deep" className="contact">
+      <Container>
+        <div class="contact__panel">
+          <Eyebrow data-reveal>{contact.eyebrow}</Eyebrow>
+          <Heading
+            level={2}
+            size="h1"
+            id="contact-title"
+            className="contact__title"
+            data-reveal
+            data-reveal-delay="1"
+          >
+            {contact.title}
+          </Heading>
+          <Text
+            variant="lead"
+            className="contact__lead"
+            data-reveal
+            data-reveal-delay="2"
+            data-cursor-role="text"
+          >
+            {contact.lead}
+          </Text>
+
+          <div class="contact__actions-row" data-reveal data-reveal-delay="2">
+            <ButtonLink
+              href={mailto}
+              variant="primary"
+              size="lg"
+              className="contact__cta"
+              magnetic={false}
+              data-magnetic
+              data-cursor-role="cta"
+              data-magnetic-radius="26"
+              data-magnetic-strength="0.16"
+              data-magnetic-hover-scale="1.7"
+            >
+              <Icon name="mail" />
+              {contact.emailCta}
+            </ButtonLink>
+            <ContactActions email={contactEmail} labels={contactActionLabels} client:load />
+          </div>
+
+          <p class="contact__direct" data-reveal data-reveal-delay="3">
+            <Text as="span" variant="small">{contact.directLabel}</Text>
+            <a class="contact__email" href={mailto} dir="ltr" data-cursor-role="link">
+              {contactEmail}
+            </a>
+          </p>
+          {
+            socials.length > 0 && (
+              <div class="contact__social" data-reveal data-reveal-delay="4">
+                <Text as="p" variant="meta" className="contact__social-label">
+                  {contact.socialLabel}
+                </Text>
+                <ul class="social-links" aria-label={contact.socialLabel}>
+                  {socials.map((social) => (
+                    <li>
+                      <a
+                        class="social-links__link"
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor-role="link"
+                      >
+                        <Icon name={social.platform === 'website' ? 'globe' : social.platform} />
+                        <span>{social.label}</span>
+                        <span class="ysa-visually-hidden"> ({work.labels.newTab})</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+          <Text variant="small" className="contact__note" data-reveal data-reveal-delay="4">
+            {contact.note}
+          </Text>
+        </div>
+      </Container>
+    </Section>
+  </main>
+
+  <!-- ===================== Footer ===================== -->
+  <footer class="footer">
+    <Container className="footer__inner">
+      <div class="footer__brand">
+        <Logo href={meta.route} label={nav.homeLabel} />
+        <p class="footer__tagline">{footer.tagline}</p>
+        <Text variant="small">{footer.note}</Text>
+      </div>
+
+      <nav class="footer__nav" aria-label={footer.navLabel}>
+        <Text as="p" variant="meta" className="footer__col-title">{nav.menu.drawerTitle}</Text>
+        <ul>
+          {nav.sections.map((section) => (
+            <li>
+              <a class="footer__link" href={`#${section.id}`} data-cursor-role="link">
+                {section.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="footer__nav">
+        <Text as="p" variant="meta" className="footer__col-title">{contact.eyebrow}</Text>
+        <ul>
+          <li>
+            <a class="footer__link" href={mailto} dir="ltr" data-cursor-role="link">
+              {contactEmail}
+            </a>
+          </li>
+          <li>
+            <a class="footer__top" href="#top" data-cursor-role="interactive">
+              <Icon name="arrow-up" />
+              <span>{footer.backToTop}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer__nav footer__social">
+        {
+          socials.length > 0 && (
+            <>
+              <Text as="p" variant="meta" className="footer__col-title">
+                {footer.socialLabel}
+              </Text>
+              <ul class="social-links" aria-label={footer.socialLabel}>
+                {socials.map((social) => (
+                  <li>
+                    <a
+                      class="social-links__link"
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor-role="link"
+                    >
+                      <Icon name={social.platform === 'website' ? 'globe' : social.platform} />
+                      <span>{social.label}</span>
+                      <span class="ysa-visually-hidden"> ({work.labels.newTab})</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        <Text
+          as="p"
+          variant="meta"
+          className={socials.length > 0 ? 'footer__col-title footer__legal-title' : 'footer__col-title'}
+        >
+          {footer.legalLabel}
+        </Text>
+        <ul>
+          <li>
+            <a class="footer__link" href={legalPath(locale, 'privacy')} data-cursor-role="link">
+              {footer.privacy}
+            </a>
+          </li>
+          <li>
+            <a class="footer__link" href={legalPath(locale, 'terms')} data-cursor-role="link">
+              {footer.terms}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </Container>
+
+    <Container className="footer__base">
+      <Divider />
+      <div class="footer__base-row">
+        <p class="footer__legal">{footer.rights}</p>
+        <p class="footer__lang">
+          <span>{footer.languageLabel}</span>
+          <LanguageSwitch
+            href={target.route}
+            lang={target.htmlLang}
+            label={nav.language.switchLabel}
+          >
+            {nav.language.switchTo}
+          </LanguageSwitch>
+        </p>
+      </div>
+    </Container>
+  </footer>
+</Layout>

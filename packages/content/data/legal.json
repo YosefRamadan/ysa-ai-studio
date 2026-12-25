@@ -1,0 +1,214 @@
+{
+  "en": {
+    "privacy": {
+      "metaTitle": "Privacy policy — YSA STUDIO",
+      "eyebrow": "Legal — Privacy",
+      "title": "Privacy policy",
+      "lead": "This policy explains, in plain language, what this website does with your information and the choices you have.",
+      "lastUpdatedLabel": "Last updated",
+      "lastUpdated": "24 December 2026",
+      "sections": [
+        {
+          "heading": "The short version",
+          "paragraphs": [
+            "This is a static portfolio website. It has no user accounts, comments, contact forms, payments or newsletter sign-ups, and it does not run analytics, advertising or tracking pixels.",
+            "The only personal information the studio receives is what you choose to send by email or through the social platforms linked on this site."
+          ]
+        },
+        {
+          "heading": "Information you send us",
+          "paragraphs": [
+            "When you email the studio, your email address, message and any attachments are used only to reply and, if relevant, to discuss a possible project. We do not sell this information or add you to marketing lists.",
+            "Your email provider and ours process the message in order to deliver it. Choose a different channel if you do not want your message to pass through email."
+          ]
+        },
+        {
+          "heading": "Hosting and technical data",
+          "paragraphs": [
+            "This site is hosted on GitHub Pages. Like any web host, GitHub may process basic technical information — such as your IP address, browser details and the pages requested — to deliver the site and keep it secure. The studio does not use this data to identify individual visitors.",
+            "GitHub processes data under its own privacy statement. Links to LinkedIn, GitHub and other external sites take you to services with their own privacy policies that the studio does not control."
+          ]
+        },
+        {
+          "heading": "Storage on your device",
+          "paragraphs": [
+            "The site remembers your light or dark theme preference in your browser's local storage and keeps a short session marker so the opening animation plays only once per session. These values stay on your device and are not sent to the studio.",
+            "You can remove them at any time by clearing site data for this website in your browser."
+          ]
+        },
+        {
+          "heading": "Retention and your choices",
+          "paragraphs": [
+            "Project correspondence is kept only as long as needed to handle the conversation and any work that follows. You can ask for an email you sent to be deleted by replying to it or by contacting the studio.",
+            "If you have a question about how your information is handled, email the studio using the address below."
+          ]
+        },
+        {
+          "heading": "Changes to this policy",
+          "paragraphs": [
+            "If this policy changes, the revised version will be published on this page with a new update date."
+          ]
+        }
+      ],
+      "contactTitle": "Questions about privacy?",
+      "contactText": "Email the studio and we will explain how your message is handled.",
+      "contactCta": "Email the studio",
+      "backHome": "Back to home"
+    },
+    "terms": {
+      "metaTitle": "Terms of use — YSA STUDIO",
+      "eyebrow": "Legal — Terms",
+      "title": "Terms of use",
+      "lead": "These terms describe the ground rules for using this website. They are written to be read, not to trick you.",
+      "lastUpdatedLabel": "Last updated",
+      "lastUpdated": "24 December 2026",
+      "sections": [
+        {
+          "heading": "Using this site",
+          "paragraphs": [
+            "You are welcome to browse, read and share links to this site. Do not try to disrupt the site, misuse it or interfere with its normal operation, and do not present its content as your own."
+          ]
+        },
+        {
+          "heading": "Content and ownership",
+          "paragraphs": [
+            "Unless stated otherwise, the design, text, code, graphics and visual identity on this site belong to YSA STUDIO or are used with permission. Names and marks of third-party products and platforms remain the property of their owners. You may quote short excerpts with clear attribution and a link to the original page."
+          ]
+        },
+        {
+          "heading": "Accuracy and availability",
+          "paragraphs": [
+            "This site is provided as it is and as it is available. Case studies describe work at a point in time, and features or content may change without notice. The studio works to keep the site accurate and available but does not promise uninterrupted access."
+          ]
+        },
+        {
+          "heading": "External links",
+          "paragraphs": [
+            "Links to third-party websites are offered for convenience. The studio does not control those websites and is not responsible for their content, availability, terms or privacy practices."
+          ]
+        },
+        {
+          "heading": "Limitation of responsibility",
+          "paragraphs": [
+            "To the extent allowed by applicable law, YSA STUDIO is not responsible for losses that result only from relying on general information on this site or from using a link to an external website. Nothing in these terms limits rights that cannot be limited by law."
+          ]
+        },
+        {
+          "heading": "Changes to these terms",
+          "paragraphs": [
+            "These terms may be updated from time to time. The date at the top of this page shows the latest revision."
+          ]
+        }
+      ],
+      "contactTitle": "Need clarification?",
+      "contactText": "If anything here is unclear, ask the studio before relying on it.",
+      "contactCta": "Email the studio",
+      "backHome": "Back to home"
+    }
+  },
+  "ar": {
+    "privacy": {
+      "metaTitle": "سياسة الخصوصية — YSA STUDIO",
+      "eyebrow": "قانوني — الخصوصية",
+      "title": "سياسة الخصوصية",
+      "lead": "توضّح هذه السياسة، بلغة مبسّطة، كيف يتعامل هذا الموقع مع معلوماتك وما الخيارات المتاحة لك.",
+      "lastUpdatedLabel": "آخر تحديث",
+      "lastUpdated": "24 ديسمبر 2026",
+      "sections": [
+        {
+          "heading": "باختصار",
+          "paragraphs": [
+            "هذا موقع معرض أعمال ثابت. لا يوفّر حسابات مستخدمين ولا تعليقات ولا نماذج تواصل ولا مدفوعات ولا اشتراكات بريدية، ولا يستخدم أدوات تحليل أو إعلانات أو ملفات تتبّع.",
+            "المعلومات الشخصية الوحيدة التي يتلقّاها الاستوديو هي ما تختار إرساله عبر البريد الإلكتروني أو من خلال المنصّات الاجتماعية المرتبطة بهذا الموقع."
+          ]
+        },
+        {
+          "heading": "المعلومات التي ترسلها إلينا",
+          "paragraphs": [
+            "عندما تراسل الاستوديو عبر البريد الإلكتروني، نستخدم عنوان بريدك ورسالتك ومرفقاتك للردّ عليك فقط، ولمناقشة مشروع محتمل عند الحاجة. لا نبيع هذه المعلومات ولا نضيفك إلى قوائم تسويق.",
+            "يعالج مزوّد البريد لديك ومزوّدنا الرسالة لتسليمها. اختر وسيلة أخرى إذا كنت لا ترغب في أن تمرّ رسالتك عبر البريد الإلكتروني."
+          ]
+        },
+        {
+          "heading": "الاستضافة والبيانات التقنية",
+          "paragraphs": [
+            "يُستضاف هذا الموقع على GitHub Pages. وكما هو الحال مع أي مضيف ويب، قد يعالج GitHub معلومات تقنية أساسية — مثل عنوان IP وتفاصيل المتصفّح والصفحات المطلوبة — لتقديم الموقع والحفاظ على أمانه. لا يستخدم الاستوديو هذه البيانات للتعرّف على الزوّار الأفراد.",
+            "يعالج GitHub البيانات وفق سياسة الخصوصية الخاصة به. أما الروابط إلى LinkedIn وGitHub والمواقع الخارجية الأخرى فتنقلك إلى خدمات لها سياسات خصوصية خاصة لا يتحكّم بها الاستوديو."
+          ]
+        },
+        {
+          "heading": "التخزين على جهازك",
+          "paragraphs": [
+            "يتذكّر الموقع تفضيلك للسمة الفاتحة أو الغامقة في التخزين المحلي للمتصفّح، ويحتفظ بعلامة قصيرة للجلسة كي يعمل الافتتاح مرة واحدة في كل جلسة. تبقى هذه القيم على جهازك ولا تُرسل إلى الاستوديو.",
+            "يمكنك حذفها في أي وقت بمسح بيانات الموقع من المتصفّح."
+          ]
+        },
+        {
+          "heading": "الاحتفاظ بالبيانات وخياراتك",
+          "paragraphs": [
+            "نحتفظ بمراسلات المشاريع للمدة اللازمة فقط لإدارة المحادثة وأي عمل يتبعها. يمكنك أن تطلب حذف رسالة بريد أرسلتها إلينا بالردّ عليها أو بالتواصل مع الاستوديو.",
+            "إذا كان لديك سؤال حول كيفية التعامل مع معلوماتك، راسل الاستوديو عبر العنوان أدناه."
+          ]
+        },
+        {
+          "heading": "تغييرات هذه السياسة",
+          "paragraphs": [
+            "إذا تغيّرت هذه السياسة، ستُنشر النسخة المحدّثة على هذه الصفحة مع تاريخ تحديث جديد."
+          ]
+        }
+      ],
+      "contactTitle": "هل لديك سؤال عن الخصوصية؟",
+      "contactText": "راسل الاستوديو وسنوضّح لك كيف نتعامل مع رسالتك.",
+      "contactCta": "راسل الاستوديو عبر البريد",
+      "backHome": "العودة إلى الرئيسية"
+    },
+    "terms": {
+      "metaTitle": "شروط الاستخدام — YSA STUDIO",
+      "eyebrow": "قانوني — الشروط",
+      "title": "شروط الاستخدام",
+      "lead": "تصف هذه الشروط القواعد الأساسية لاستخدام هذا الموقع، وقد كُتبت لتُقرأ بوضوح لا لتبقى غامضة.",
+      "lastUpdatedLabel": "آخر تحديث",
+      "lastUpdated": "24 ديسمبر 2026",
+      "sections": [
+        {
+          "heading": "استخدام الموقع",
+          "paragraphs": [
+            "مرحبًا بك في تصفّح هذا الموقع وقراءته ومشاركة روابطه. لا تحاول تعطيل الموقع أو إساءة استخدامه أو التدخّل في عمله الطبيعي، ولا تنسب محتواه إلى نفسك."
+          ]
+        },
+        {
+          "heading": "المحتوى والملكية",
+          "paragraphs": [
+            "ما لم يُذكر خلاف ذلك، فإن التصميم والنصوص والكود والرسومات والهوية البصرية في هذا الموقع مملوكة لـ YSA STUDIO أو مستخدمة بإذن. تبقى أسماء وعلامات المنتجات والمنصّات الخارجية ملكًا لأصحابها. يمكنك اقتباس مقاطع قصيرة مع نسبة واضحة ورابط إلى الصفحة الأصلية."
+          ]
+        },
+        {
+          "heading": "الدقة والتوفّر",
+          "paragraphs": [
+            "يُقدَّم هذا الموقع كما هو وحسب توفّره. تصف دراسات الحالة أعمالًا في لحظة زمنية معيّنة، وقد تتغيّر الميزات أو المحتوى دون إشعار. يعمل الاستوديو على إبقاء الموقع دقيقًا ومتاحًا، لكنه لا يضمن استمرار الوصول دون انقطاع."
+          ]
+        },
+        {
+          "heading": "الروابط الخارجية",
+          "paragraphs": [
+            "روابط المواقع الخارجية معروضة للتسهيل فقط. لا يتحكّم الاستوديو بتلك المواقع وليس مسؤولًا عن محتواها أو توفّرها أو شروطها أو ممارساتها المتعلقة بالخصوصية."
+          ]
+        },
+        {
+          "heading": "حدود المسؤولية",
+          "paragraphs": [
+            "بالقدر الذي يسمح به القانون المعمول به، لا يتحمّل YSA STUDIO مسؤولية الخسائر الناتجة فقط عن الاعتماد على المعلومات العامة في هذا الموقع أو عن استخدام رابط لموقع خارجي. ولا شيء في هذه الشروط يحدّ من الحقوق التي لا يجوز الحدّ منها قانونًا."
+          ]
+        },
+        {
+          "heading": "تغييرات هذه الشروط",
+          "paragraphs": ["قد تُحدَّث هذه الشروط من وقت لآخر، ويُظهر التاريخ أعلى الصفحة آخر مراجعة."]
+        }
+      ],
+      "contactTitle": "هل تحتاج إلى توضيح؟",
+      "contactText": "إذا كان هناك ما ليس واضحًا، اسأل الاستوديو قبل الاعتماد عليه.",
+      "contactCta": "راسل الاستوديو عبر البريد",
+      "backHome": "العودة إلى الرئيسية"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+coverage
+package-lock.json
+packages/theme-engine/src/generated
+apps/web/public
+apps/web/src/styles/tokens.generated.css
+.freebuff
+docs

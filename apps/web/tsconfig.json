@@ -1,0 +1,25 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "baseUrl": ".",
+    "paths": {
+      "@ysa/content": ["../../packages/content/src/index.ts"],
+      "@ysa/cursor-engine": ["../../packages/cursor-engine/src/index.ts"],
+      "@ysa/design-engine": ["../../packages/design-engine/src/index.ts"],
+      "@ysa/event-engine": ["../../packages/event-engine/src/index.ts"],
+      "@ysa/interaction-engine": ["../../packages/interaction-engine/src/index.ts"],
+      "@ysa/kernel": ["../../packages/kernel/src/index.ts"],
+      "@ysa/motion-engine": ["../../packages/motion-engine/src/index.ts"],
+      "@ysa/platform": ["../../packages/platform/src/index.ts"],
+      "@ysa/react-integration": ["../../packages/react-integration/src/index.ts"],
+      "@ysa/scene-engine": ["../../packages/scene-engine/src/index.ts"],
+      "@ysa/state-engine": ["../../packages/state-engine/src/index.ts"],
+      "@ysa/theme-engine": ["../../packages/theme-engine/src/index.ts"],
+      "@ysa/ui": ["../../packages/ui/src/index.ts"]
+    }
+  },
+  "include": [".astro/types.d.ts", "src/**/*", "astro.config.mjs"],
+  "exclude": ["dist", "node_modules"]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@ysa/kernel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kernel orchestration, engine registry, dependency resolution and lifecycle (RFC-001, RFC-009).",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  }
+}

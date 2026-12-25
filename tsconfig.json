@@ -1,0 +1,30 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@ysa/cursor-engine": ["packages/cursor-engine/src/index.ts"],
+      "@ysa/design-engine": ["packages/design-engine/src/index.ts"],
+      "@ysa/event-engine": ["packages/event-engine/src/index.ts"],
+      "@ysa/interaction-engine": ["packages/interaction-engine/src/index.ts"],
+      "@ysa/kernel": ["packages/kernel/src/index.ts"],
+      "@ysa/motion-engine": ["packages/motion-engine/src/index.ts"],
+      "@ysa/platform": ["packages/platform/src/index.ts"],
+      "@ysa/react-integration": ["packages/react-integration/src/index.ts"],
+      "@ysa/scene-engine": ["packages/scene-engine/src/index.ts"],
+      "@ysa/state-engine": ["packages/state-engine/src/index.ts"],
+      "@ysa/theme-engine": ["packages/theme-engine/src/index.ts"],
+      "@ysa/content": ["packages/content/src/index.ts"],
+      "@ysa/ui": ["packages/ui/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/src/**/*.tsx",
+    "scripts/**/*.mjs",
+    "vitest.config.ts",
+    "playwright.config.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": ["node_modules", "**/dist", "apps/web"]
+}

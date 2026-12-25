@@ -1,0 +1,13 @@
+{
+  "name": "@ysa/design-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure brand assets, geometry, registry and metadata (BRAND_ASSETS).",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  }
+}

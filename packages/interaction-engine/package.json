@@ -1,0 +1,13 @@
+{
+  "name": "@ysa/interaction-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Input normalization, tap gesture recognition and interaction events (RFC-007).",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  }
+}

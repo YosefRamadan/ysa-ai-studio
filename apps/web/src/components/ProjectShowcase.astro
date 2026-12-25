@@ -1,0 +1,78 @@
+---
+import type { ProjectContent, WorkContent } from '@ysa/content';
+
+interface Props {
+  readonly project: ProjectContent;
+  readonly labels: WorkContent['labels'];
+}
+
+const { project, labels } = Astro.props;
+const screens = project.screens;
+const desktop = screens?.desktop;
+const mobile = screens?.mobile;
+---
+
+{
+  desktop && mobile && (
+    <figure class="project-showcase" data-reveal>
+      <div class="project-showcase__desktop">
+        <div class="project-showcase__chrome" aria-hidden="true">
+          <span class="project-showcase__dots">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span class="project-showcase__label">{labels.desktopView}</span>
+        </div>
+        <img
+          class="project-showcase__shot project-showcase__shot--dark"
+          data-theme-shot="dark"
+          src={desktop.dark.src}
+          alt={desktop.dark.alt}
+          width={desktop.dark.width}
+          height={desktop.dark.height}
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          class="project-showcase__shot project-showcase__shot--light"
+          data-theme-shot="light"
+          src={desktop.light.src}
+          alt={desktop.light.alt}
+          width={desktop.light.width}
+          height={desktop.light.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <div class="project-showcase__phone">
+        <div class="project-showcase__phone-frame">
+          <img
+            class="project-showcase__shot project-showcase__shot--phone project-showcase__shot--dark"
+            data-theme-shot="dark"
+            src={mobile.dark.src}
+            alt={mobile.dark.alt}
+            width={mobile.dark.width}
+            height={mobile.dark.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            class="project-showcase__shot project-showcase__shot--phone project-showcase__shot--light"
+            data-theme-shot="light"
+            src={mobile.light.src}
+            alt={mobile.light.alt}
+            width={mobile.light.width}
+            height={mobile.light.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <span class="project-showcase__label project-showcase__label--phone">
+          {labels.mobileView}
+        </span>
+      </div>
+    </figure>
+  )
+}

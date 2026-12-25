@@ -1,0 +1,649 @@
+/*
+ * @ysa/ui — token-driven component styles (RFC-013).
+ * Every value references a --ysa-* custom property generated from
+ * packages/theme-engine/src/tokens. Logical properties keep the components
+ * direction-agnostic; `html[lang='ar']` / `html[dir='rtl']` blocks adapt
+ * typography and direction where Arabic needs different treatment.
+ */
+
+/* ---------- Accessibility helpers ---------- */
+
+.ysa-visually-hidden {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ---------- Layout primitives ---------- */
+
+.ysa-container {
+  inline-size: 100%;
+  max-inline-size: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+.ysa-container--narrow {
+  max-inline-size: 880px;
+}
+
+.ysa-container--wide {
+  max-inline-size: 1480px;
+}
+
+.ysa-section {
+  position: relative;
+  padding-block: clamp(72px, 11vw, 144px);
+}
+
+.ysa-section--raised {
+  background: var(--ysa-color-bg-elevated);
+}
+
+.ysa-section--deep {
+  background: var(--ysa-color-bg-deep);
+}
+
+/* ---------- Typography ---------- */
+
+.ysa-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ysa-space-3);
+  margin: 0;
+  font-family: var(--ysa-font-mono);
+  font-size: var(--ysa-size-meta);
+  font-weight: 500;
+  letter-spacing: var(--ysa-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ysa-color-accent-text);
+}
+
+.ysa-eyebrow__rule {
+  inline-size: 28px;
+  block-size: 1px;
+  flex: none;
+  background: currentColor;
+  opacity: 0.75;
+}
+
+html[lang='ar'] .ysa-eyebrow {
+  font-family: var(--ysa-font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.ysa-heading {
+  margin: 0;
+  font-family: var(--ysa-font-display);
+  font-weight: 400;
+  color: var(--ysa-color-text);
+  line-height: var(--ysa-leading-heading);
+  letter-spacing: var(--ysa-tracking-tight);
+}
+
+.ysa-heading--balance {
+  text-wrap: balance;
+}
+
+.ysa-heading--display {
+  font-size: var(--ysa-size-display);
+  line-height: var(--ysa-leading-display);
+  letter-spacing: -0.035em;
+}
+
+.ysa-heading--h1 {
+  font-size: var(--ysa-size-h1);
+  line-height: 1.05;
+}
+
+.ysa-heading--h2 {
+  font-size: var(--ysa-size-h2);
+  line-height: 1.08;
+}
+
+.ysa-heading--h3 {
+  font-family: var(--ysa-font-sans);
+  font-size: var(--ysa-size-h3);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.ysa-heading--h4 {
+  font-family: var(--ysa-font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .ysa-heading {
+  font-family: var(--ysa-font-display);
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+html[lang='ar'] .ysa-heading--h3,
+html[lang='ar'] .ysa-heading--h4 {
+  font-family: 'IBM Plex Sans Arabic', var(--ysa-font-sans);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+html[lang='ar'] .ysa-heading--display {
+  line-height: 1.35;
+}
+
+html[lang='ar'] .ysa-heading--h1,
+html[lang='ar'] .ysa-heading--h2 {
+  line-height: 1.4;
+}
+
+.ysa-text {
+  margin: 0;
+  font-family: var(--ysa-font-sans);
+  color: var(--ysa-color-text);
+  line-height: var(--ysa-leading-body);
+  text-wrap: pretty;
+}
+
+.ysa-text--lead {
+  font-size: var(--ysa-size-lead);
+  line-height: 1.5;
+  color: var(--ysa-color-text);
+  max-inline-size: 46ch;
+}
+
+.ysa-text--body {
+  font-size: var(--ysa-size-body);
+  color: var(--ysa-color-text-muted);
+  max-inline-size: 62ch;
+}
+
+.ysa-text--small {
+  font-size: var(--ysa-size-small);
+  color: var(--ysa-color-text-muted);
+  max-inline-size: 58ch;
+}
+
+.ysa-text--meta {
+  font-family: var(--ysa-font-mono);
+  font-size: var(--ysa-size-meta);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ysa-color-text-subtle);
+}
+
+.ysa-text--muted {
+  color: var(--ysa-color-text-muted);
+}
+
+html[lang='ar'] .ysa-text {
+  line-height: var(--ysa-leading-relaxed);
+}
+
+html[lang='ar'] .ysa-text--lead {
+  line-height: 1.7;
+}
+
+html[lang='ar'] .ysa-text--meta {
+  font-family: var(--ysa-font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.ysa-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ysa-space-2);
+  padding: 4px 11px;
+  border: 1px solid var(--ysa-color-border);
+  border-radius: var(--ysa-radius-pill);
+  background: var(--ysa-color-surface);
+  color: var(--ysa-color-text-muted);
+  font-family: var(--ysa-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ysa-badge--accent {
+  border-color: color-mix(in srgb, var(--ysa-color-accent) 42%, transparent);
+  background: var(--ysa-color-accent-soft);
+  color: var(--ysa-color-accent-text);
+}
+
+.ysa-badge--live {
+  border-color: color-mix(in srgb, var(--ysa-color-success) 42%, transparent);
+  background: color-mix(in srgb, var(--ysa-color-success) 10%, transparent);
+  color: var(--ysa-color-success);
+}
+
+.ysa-badge__dot {
+  inline-size: 6px;
+  block-size: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ysa-badge--live .ysa-badge__dot {
+    animation: ysa-badge-pulse 2.6s var(--ysa-ease-in-out) infinite;
+  }
+}
+
+@keyframes ysa-badge-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, currentColor 0%, transparent);
+  }
+}
+
+html[lang='ar'] .ysa-badge {
+  font-family: var(--ysa-font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.ysa-divider {
+  border: 0;
+  inline-size: 100%;
+  block-size: 1px;
+  margin: 0;
+  background: var(--ysa-color-hairline);
+}
+
+.ysa-divider--strong {
+  background: var(--ysa-color-border-strong);
+}
+
+.ysa-divider--accent {
+  background: linear-gradient(to right, var(--ysa-color-accent), transparent);
+}
+
+html[dir='rtl'] .ysa-divider--accent {
+  background: linear-gradient(to left, var(--ysa-color-accent), transparent);
+}
+
+/* ---------- Icons ---------- */
+
+.ysa-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* ---------- Logo ---------- */
+
+.ysa-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  direction: ltr;
+  color: var(--ysa-color-text);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.ysa-logo__symbol {
+  inline-size: 30px;
+  block-size: 30px;
+  flex: none;
+  overflow: visible;
+}
+
+.ysa-logo__polygon {
+  fill: currentColor;
+}
+
+.ysa-logo__polygon--accent {
+  fill: var(--ysa-color-accent);
+}
+
+.ysa-logo__word {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--ysa-font-sans);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.ysa-logo__word-studio {
+  font-family: var(--ysa-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--ysa-color-text-muted);
+}
+
+/* ---------- Buttons ---------- */
+
+.ysa-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ysa-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--ysa-radius-pill);
+  font-family: var(--ysa-font-sans);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--ysa-duration-button) var(--ysa-ease-standard),
+    border-color var(--ysa-duration-button) var(--ysa-ease-standard),
+    color var(--ysa-duration-button) var(--ysa-ease-standard),
+    box-shadow var(--ysa-duration-button) var(--ysa-ease-standard),
+    transform var(--ysa-duration-button) var(--ysa-ease-out);
+}
+
+.ysa-button--md {
+  min-block-size: 44px;
+  padding-block: 10px;
+  padding-inline: var(--ysa-space-4);
+  font-size: var(--ysa-size-small);
+}
+
+.ysa-button--lg {
+  min-block-size: 52px;
+  padding-block: 14px;
+  padding-inline: var(--ysa-space-5);
+  font-size: var(--ysa-size-body);
+}
+
+.ysa-button__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ysa-space-2);
+}
+
+.ysa-button--primary {
+  background: var(--ysa-color-accent-fill);
+  color: var(--ysa-color-on-accent);
+  box-shadow: var(--ysa-glow-accent);
+}
+
+.ysa-button--primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--ysa-color-on-accent);
+  opacity: 0;
+  transition: opacity var(--ysa-duration-button) var(--ysa-ease-standard);
+}
+
+/* Feedback language: anticipation (light gathers, button lifts 1px) →
+   confirmation (the press compresses the button) → transformation (glow
+   settles into the hover state) → completion. Durations come from the motion
+   tokens: hover in the 150 ms band, press/release in the 200 ms button band. */
+.ysa-button .ysa-icon {
+  transition: transform var(--ysa-duration-micro) var(--ysa-ease-out);
+}
+
+.ysa-button--primary:hover {
+  transform: translateY(-1px) scale(1.012);
+  box-shadow: var(--ysa-glow-accent-strong);
+}
+
+.ysa-button--primary:hover::after {
+  opacity: 0.16;
+}
+
+.ysa-button--primary:hover .ysa-icon,
+.ysa-button--secondary:hover .ysa-icon,
+.ysa-button--ghost:hover .ysa-icon {
+  transform: scale(1.08);
+}
+
+.ysa-button--secondary {
+  border-color: var(--ysa-color-border-strong);
+  background: color-mix(in srgb, var(--ysa-color-surface) 60%, transparent);
+  color: var(--ysa-color-text);
+}
+
+.ysa-button--secondary:hover {
+  border-color: var(--ysa-color-accent);
+  background: var(--ysa-color-accent-soft);
+  color: var(--ysa-color-accent-text);
+  box-shadow: var(--ysa-shadow-surface);
+  transform: translateY(-1px);
+}
+
+.ysa-button--ghost {
+  min-block-size: 40px;
+  padding-inline: var(--ysa-space-3);
+  background: transparent;
+  color: var(--ysa-color-accent-text);
+}
+
+.ysa-button--ghost:hover {
+  background: var(--ysa-color-accent-soft);
+}
+
+/* Press compression: tactile and quick, whichever variant was pressed. */
+.ysa-button:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: var(--ysa-duration-micro);
+}
+
+.ysa-button--primary:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: var(--ysa-glow-accent);
+}
+
+.ysa-button--secondary:active {
+  transform: translateY(0) scale(0.97);
+  background: var(--ysa-color-accent-soft);
+  border-color: var(--ysa-color-accent);
+  color: var(--ysa-color-accent-text);
+  box-shadow: none;
+}
+
+.ysa-button--ghost:active {
+  transform: scale(0.97);
+}
+
+/* Mirrored arrows in RTL: an "up-right" arrow points up-left in Arabic. */
+html[dir='rtl'] .ysa-button .ysa-icon--arrow-up-right {
+  transform: scaleX(-1);
+}
+
+html[dir='rtl'] .ysa-button:hover .ysa-icon--arrow-up-right {
+  transform: scaleX(-1) scale(1.08);
+}
+
+html[lang='ar'] .ysa-button {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ysa-button,
+  .ysa-button::after,
+  .ysa-button .ysa-icon {
+    transition-duration: 0ms;
+  }
+
+  .ysa-button:hover,
+  .ysa-button:active,
+  .ysa-button--primary:hover,
+  .ysa-button--primary:active,
+  .ysa-button--secondary:hover,
+  .ysa-button--secondary:active,
+  .ysa-button--ghost:active,
+  .ysa-button:hover .ysa-icon {
+    transform: none;
+  }
+
+  html[dir='rtl'] .ysa-button .ysa-icon--arrow-up-right {
+    transform: scaleX(-1);
+  }
+}
+
+/* ---------- Theme toggle ---------- */
+
+.ysa-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 42px;
+  block-size: 42px;
+  flex: none;
+  border: 1px solid var(--ysa-color-border);
+  border-radius: var(--ysa-radius-pill);
+  background: color-mix(in srgb, var(--ysa-color-surface) 70%, transparent);
+  color: var(--ysa-color-text);
+  cursor: pointer;
+  transition:
+    border-color var(--ysa-duration-button) var(--ysa-ease-standard),
+    color var(--ysa-duration-button) var(--ysa-ease-standard),
+    background-color var(--ysa-duration-button) var(--ysa-ease-standard),
+    transform var(--ysa-duration-micro) var(--ysa-ease-out);
+}
+
+.ysa-theme-toggle:hover {
+  border-color: var(--ysa-color-border-strong);
+  background: var(--ysa-color-accent-soft);
+  color: var(--ysa-color-accent-text);
+}
+
+.ysa-theme-toggle:active {
+  transform: scale(0.92);
+}
+
+.ysa-theme-toggle__icons {
+  display: inline-flex;
+}
+
+.ysa-theme-toggle__icon {
+  display: none;
+  font-size: 1.05rem;
+}
+
+/* Dark (default) shows the sun: the action switches to light. */
+.ysa-theme-toggle__icon--sun {
+  display: block;
+}
+
+html[data-theme='slate'] .ysa-theme-toggle__icon--sun {
+  display: none;
+}
+
+html[data-theme='slate'] .ysa-theme-toggle__icon--moon {
+  display: block;
+}
+
+.ysa-theme-toggle__label {
+  display: none;
+}
+
+html:not([data-theme='slate']) .ysa-theme-toggle__label--to-light {
+  display: inline;
+}
+
+html[data-theme='slate'] .ysa-theme-toggle__label--to-dark {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ysa-theme-toggle,
+  .ysa-lang-switch {
+    transition-duration: 0ms;
+  }
+
+  .ysa-theme-toggle:active,
+  .ysa-lang-switch:active {
+    transform: none;
+  }
+}
+
+/* ---------- Language switch ---------- */
+
+.ysa-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 42px;
+  padding-inline: 14px;
+  border: 1px solid var(--ysa-color-border);
+  border-radius: var(--ysa-radius-pill);
+  background: color-mix(in srgb, var(--ysa-color-surface) 60%, transparent);
+  color: var(--ysa-color-text);
+  font-family: var(--ysa-font-sans);
+  font-size: var(--ysa-size-small);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    border-color var(--ysa-duration-button) var(--ysa-ease-standard),
+    color var(--ysa-duration-button) var(--ysa-ease-standard),
+    background-color var(--ysa-duration-button) var(--ysa-ease-standard),
+    transform var(--ysa-duration-micro) var(--ysa-ease-out);
+}
+
+.ysa-lang-switch:hover {
+  border-color: var(--ysa-color-accent);
+  background: var(--ysa-color-accent-soft);
+  color: var(--ysa-color-accent-text);
+}
+
+.ysa-lang-switch:active {
+  transform: scale(0.96);
+}
+
+.ysa-lang-switch__icon {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.ysa-lang-switch__label:lang(ar) {
+  font-family: 'IBM Plex Sans Arabic', var(--ysa-font-sans);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ysa-lang-switch {
+    transition-duration: 0ms;
+  }
+}
+
+/* ---------- Cursor target ---------- */
+
+.ysa-cursor-target {
+  display: inline-flex;
+  align-items: center;
+}
