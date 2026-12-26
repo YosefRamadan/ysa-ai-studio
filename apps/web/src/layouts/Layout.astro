@@ -210,6 +210,6 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
       )
     }
     {experience && <ExperienceLayer client:load />}
-    <SiteSettingsSync client:load />
+    {experience && <SiteSettingsSync client:load />}
   </body>
 </html>
