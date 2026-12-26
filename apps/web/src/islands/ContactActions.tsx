@@ -13,9 +13,20 @@ export interface ContactActionsProps {
   readonly labels: Pick<ContactContent, 'copyEmail' | 'copied' | 'copyFailed'>;
 }
 
-function ContactCopy({ email, labels }: ContactActionsProps): ReactNode {
+function ContactCopy({ email: initialEmail, labels }: ContactActionsProps): ReactNode {
+  const [email, setEmail] = useState(initialEmail);
   const [status, setStatus] = useState<CopyStatus>('idle');
   const timerRef = useRef<number | undefined>(undefined);
+
+  // Settings saved in /sec/settings replace the build-time email.
+  useEffect(() => {
+    const onSettings = (event: Event): void => {
+      const next = (event as CustomEvent<{ contactEmail?: string }>).detail?.contactEmail;
+      if (next) setEmail(next);
+    };
+    window.addEventListener('ysa:settings', onSettings);
+    return () => window.removeEventListener('ysa:settings', onSettings);
+  }, []);
 
   useEffect(
     () => () => {

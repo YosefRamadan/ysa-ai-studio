@@ -16,6 +16,7 @@
     "@fontsource-variable/space-grotesk": "^5.3.1",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
     "@ysa/content": "*",
     "@ysa/cursor-engine": "*",
     "@ysa/design-engine": "*",

@@ -35,13 +35,13 @@ media:
 
 actions:
   - name: deploy
-    label: Deploy site
+    label: Check build
     icon: Rocket01
     workflow: deploy.yml
     confirm:
-      title: Deploy site
-      message: Rebuild and publish the latest content to GitHub Pages.
-      button: Deploy now
+      title: Check build
+      message: Rebuild the site on GitHub to validate the content. The public site is published to Freebuff from the project desktop.
+      button: Run check
 
 content:
   # ---------------------------------------------------------------------------

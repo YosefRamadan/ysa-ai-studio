@@ -20,6 +20,7 @@ import type { Locale } from '@ysa/content';
 import { BRAND_GEOMETRY } from '@ysa/design-engine';
 import { THEME_BOOT_SCRIPT } from '@ysa/theme-engine';
 import ExperienceLayer from '../experience/ExperienceLayer';
+import SiteSettingsSync from '../islands/SiteSettingsSync';
 import { absoluteUrl, contactEmail, siteUrl } from '../lib/site';
 
 interface Props {
@@ -209,5 +210,6 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
       )
     }
     {experience && <ExperienceLayer client:load />}
+    <SiteSettingsSync client:load />
   </body>
 </html>

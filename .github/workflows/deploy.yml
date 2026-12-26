@@ -1,14 +1,12 @@
-name: Deploy to GitHub Pages
+name: Build check
 
-# Builds the static site and publishes apps/web/dist to GitHub Pages on every
-# push to main. Pages CMS commits content edits to main, so saving in the CMS
-# triggers a fresh deployment automatically. The "Deploy site" button in Pages
-# CMS starts this workflow manually through workflow_dispatch.
+# Pages CMS saves content edits as commits to main. This workflow rebuilds the
+# static site on GitHub to confirm the content is valid. The public site is
+# hosted on Freebuff Sites and is published from the project desktop, so this
+# workflow does not deploy anywhere.
 #
-# Repository setup (once, by the owner): Settings → Pages → Source: GitHub
-# Actions, custom domain ysa.ai.studio, Enforce HTTPS. Optional repository
-# variables PUBLIC_SITE_URL and PUBLIC_CONTACT_EMAIL override the values stored
-# in packages/content/data/settings.json at build time.
+# The workflow still accepts the JSON payload that Pages CMS sends when the
+# "Build check" action is run from its sidebar.
 
 on:
   push:
@@ -22,12 +20,10 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: build-check-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -42,8 +38,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - name: Configure Pages
-        uses: actions/configure-pages@v6
       - name: Install dependencies
         run: npm ci
       - name: Build
@@ -51,22 +45,3 @@ jobs:
         env:
           PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: apps/web/dist
-          # .nojekyll is a dotfile and must be included for GitHub Pages.
-          include-hidden-files: true
-
-  deploy:
-    name: Deploy to GitHub Pages
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5

@@ -416,9 +416,10 @@ const hasVisual = (project: (typeof projects)[number]): boolean =>
                         target="_blank"
                         rel="noopener noreferrer"
                         data-cursor-role="link"
+                        data-social-platform={social.platform}
                       >
                         <Icon name={social.platform === 'website' ? 'globe' : social.platform} />
-                        <span>{social.label}</span>
+                        <span data-social-label>{social.label}</span>
                         <span class="ysa-visually-hidden"> ({work.labels.newTab})</span>
                       </a>
                     </li>

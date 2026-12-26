@@ -22,6 +22,8 @@ export default defineConfig({
     inlineStylesheets: 'auto',
   },
   vite: {
+    // Read the shared .env at the repository root.
+    envDir: '../../',
     build: {
       target: 'es2022',
     },
