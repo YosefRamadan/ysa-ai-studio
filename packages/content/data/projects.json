@@ -34,8 +34,22 @@
         ]
       },
       "stack": {
-        "en": ["Astro", "React 19", "TypeScript (strict)", "WebGL2", "CSS tokens", "Vitest"],
-        "ar": ["Astro", "React 19", "TypeScript صارم", "WebGL2", "رموز CSS", "Vitest"]
+        "en": [
+          "Astro",
+          "React 19",
+          "TypeScript (strict)",
+          "WebGL2",
+          "CSS tokens",
+          "Vitest"
+        ],
+        "ar": [
+          "Astro",
+          "React 19",
+          "TypeScript صارم",
+          "WebGL2",
+          "رموز CSS",
+          "Vitest"
+        ]
       },
       "layers": [
         {
@@ -83,6 +97,59 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "en": "Shahd Markets | أسواق شهد"
+      },
+      "subtitle": {},
+      "client": {
+        "en": "اسواق شهد الفيوم"
+      },
+      "statusLabel": {},
+      "summary": {
+        "en": "**Shahd Markets** is an e-commerce project designed for a supermarket business, aiming to provide customers with a simple and organized digital shopping experience through a structured online storefront.\n\nI was responsible for defining the project concept, planning its overall architecture, organizing the development workflow, identifying requirements, and overseeing the implementation process using AI-powered development tools.\n\nThe project represents a practical experience in transforming a real business need into a digital solution, with a focus on information organization, user experience, and future scalability.\n\n**Project Type:** Real-world commercial project developed for a family-owned business.\n \n**أسواق شهد (Shahd Markets)** هو مشروع متجر إلكتروني متخصص في مجال السوبر ماركت، يهدف إلى تقديم تجربة تسوق رقمية سهلة ومنظمة، مع توفير واجهة واضحة لعرض المنتجات وتسهيل وصول العملاء إليها.\n\nتوليت مسؤولية تخطيط المشروع ووضع فكرته وهيكله العام، وتنظيم مراحل العمل وتحديد المتطلبات، بالإضافة إلى الإشراف على تنفيذ التجربة الرقمية والاستفادة من أدوات الذكاء الاصطناعي في عملية التطوير.\n\nيمثل المشروع تجربة عملية لتحويل احتياج تجاري حقيقي إلى حل رقمي، مع الاهتمام بتنظيم المعلومات، وتجربة المستخدم، وقابلية تطوير النظام مستقبلًا.\n\n**طبيعة المشروع:** مشروع تجاري حقيقي تم تطويره لصالح نشاط عائلي."
+      },
+      "highlights": {
+        "en": [
+          "Developed an e-commerce platform for a real-world supermarket business.",
+          "Planned the project architecture and defined core requirements.",
+          "Organized development phases and managed the project workflow.",
+          "Focused on creating a simple and structured digital shopping experience.",
+          "Leveraged AI-powered tools throughout the development process.",
+          "Translated a real business need into a scalable digital solution."
+        ]
+      },
+      "stack": {
+        "en": [
+          "React 19",
+          "TypeScript",
+          "TanStack Start",
+          "TanStack Router",
+          "Vite",
+          "Supabase",
+          "PostgreSQL",
+          "Tailwind CSS 4",
+          "Radix UI",
+          "React Query",
+          "React Hook Form"
+        ]
+      },
+      "layers": [],
+      "screens": {
+        "desktop": {
+          "light": "/work/pc-wite.png",
+          "dark": "/work/pc-dark.png"
+        },
+        "mobile": {
+          "light": "/work/mobile-light.png",
+          "dark": "/work/mobile-dark.png"
+        }
+      },
+      "id": "shahd-markets",
+      "status": "live",
+      "year": "2025",
+      "website": "https://shahd-markets.lovable.app/"
     }
   ]
 }
